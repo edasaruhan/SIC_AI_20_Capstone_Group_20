@@ -1,0 +1,75 @@
+project:
+  name: "turkiye-grid-carbon-optimizer"
+  timezone: "Europe/Istanbul"
+  utc_offset: "+03:00"
+  random_seed: 42
+
+data:
+  raw_dir: "data/raw"
+  epias_dir: "data/raw/epias"
+  weather_dir: "data/raw/weather"
+  electricity_maps_dir: "data/raw/electricity_maps"
+  processed_dir: "data/processed"
+  emission_factors_path: "config/emission_factors.json"
+  max_interpolation_gap_hours: 3
+  # Update start_date and end_date to match your downloaded EPİAŞ range (2-3 years)
+  date_range:
+    start_date: "2023-01-01"
+    end_date: "2025-12-31"
+
+weather_regions:
+  konya:
+    role: "solar"
+    latitude: 37.8746
+    longitude: 32.4932
+  izmir:
+    role: "wind"
+    latitude: 38.4237
+    longitude: 27.1428
+  balikesir:
+    role: "wind"
+    latitude: 39.6484
+    longitude: 27.8826
+  canakkale:
+    role: "wind"
+    latitude: 40.1553
+    longitude: 26.4142
+  ankara:
+    role: "datacenter_demand"
+    latitude: 39.9334
+    longitude: 32.8597
+
+open_meteo:
+  archive_url: "https://archive-api.open-meteo.com/v1/archive"
+  historical_forecast_url: "https://historical-forecast-api.open-meteo.com/v1/forecast"
+  hourly_variables:
+    - "temperature_2m"
+    - "cloud_cover"
+    - "shortwave_radiation"
+    - "direct_radiation"
+    - "wind_speed_10m"
+    - "wind_speed_100m"
+
+features:
+  lags_hours: [1, 2, 24, 48, 168]
+  rolling_windows_hours: [24, 168]
+  horizons_hours: [24, 48, 72]
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+models:
+  quantiles: [0.1, 0.5, 0.9]
+  mlflow_tracking_uri: "sqlite:///mlflow.db"
+  mlflow_experiment_name: "turkiye-carbon-intensity-forecasting"
+
+scheduler:
+  policies:
+    - "immediate"
+    - "flexible_start"
+    - "pause_resume"
+  deadlines_hours: [12, 24, 48]
+  min_continuous_block_hours: 2
+  pause_resume_overhead_penalty_pct: 0.02
+  use_p90_risk_aware: true

@@ -1,0 +1,1285 @@
+{
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "lookback_hours": 168,
+  "horizon_hours": 72,
+  "past_dim": 23,
+  "future_dim": 43,
+  "split_sizes": {
+    "train": 18245,
+    "val": 3838,
+    "test": 3838
+  },
+  "models": {
+    "cnn_lstm": {
+      "training": {
+        "n_params": 332739,
+        "best_epoch": 5,
+        "epochs_run": 11,
+        "best_val_quantile_loss": 0.1023,
+        "train_seconds": 11.6,
+        "estimated_energy_wh": 0.145,
+        "estimated_training_gco2": 0.063,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.18858,
+            "val_loss": 0.12861
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.10998,
+            "val_loss": 0.10958
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.08969,
+            "val_loss": 0.12228
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.07952,
+            "val_loss": 0.1037
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.07298,
+            "val_loss": 0.1023
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.06958,
+            "val_loss": 0.10297
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.06574,
+            "val_loss": 0.11109
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.06354,
+            "val_loss": 0.10871
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.06089,
+            "val_loss": 0.10817
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.059,
+            "val_loss": 0.10771
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.05748,
+            "val_loss": 0.10977
+          }
+        ]
+      },
+      "test": {
+        "horizons": {
+          "24h": {
+            "point": {
+              "mae": 16.67,
+              "rmse": 21.75,
+              "mape_pct": 3.62,
+              "r2": 0.7949,
+              "bias": 4.21
+            },
+            "quantiles": {
+              "pinball_p10": 3.96,
+              "pinball_p50": 8.33,
+              "pinball_p90": 3.86,
+              "mean_pinball": 5.39,
+              "coverage_80_pct": 83.27,
+              "mean_pi80_width": 58.86
+            }
+          },
+          "48h": {
+            "point": {
+              "mae": 17.25,
+              "rmse": 22.33,
+              "mape_pct": 3.73,
+              "r2": 0.7831,
+              "bias": 2.57
+            },
+            "quantiles": {
+              "pinball_p10": 4.13,
+              "pinball_p50": 8.63,
+              "pinball_p90": 4.03,
+              "mean_pinball": 5.6,
+              "coverage_80_pct": 86.32,
+              "mean_pi80_width": 66.24
+            }
+          },
+          "72h": {
+            "point": {
+              "mae": 17.81,
+              "rmse": 22.99,
+              "mape_pct": 3.84,
+              "r2": 0.7686,
+              "bias": 1.54
+            },
+            "quantiles": {
+              "pinball_p10": 4.33,
+              "pinball_p50": 8.91,
+              "pinball_p90": 4.16,
+              "mean_pinball": 5.8,
+              "coverage_80_pct": 86.69,
+              "mean_pi80_width": 70.37
+            }
+          }
+        },
+        "hourly_curve": [
+          {
+            "horizon": 1,
+            "mae": 12.96,
+            "rmse": 17.08,
+            "mape_pct": 2.8,
+            "coverage_80_pct": 83.14
+          },
+          {
+            "horizon": 2,
+            "mae": 13.95,
+            "rmse": 18.38,
+            "mape_pct": 3.02,
+            "coverage_80_pct": 81.97
+          },
+          {
+            "horizon": 3,
+            "mae": 14.52,
+            "rmse": 19.08,
+            "mape_pct": 3.14,
+            "coverage_80_pct": 82.31
+          },
+          {
+            "horizon": 4,
+            "mae": 14.87,
+            "rmse": 19.47,
+            "mape_pct": 3.22,
+            "coverage_80_pct": 82.62
+          },
+          {
+            "horizon": 5,
+            "mae": 15.11,
+            "rmse": 19.74,
+            "mape_pct": 3.28,
+            "coverage_80_pct": 82.2
+          },
+          {
+            "horizon": 6,
+            "mae": 15.32,
+            "rmse": 19.97,
+            "mape_pct": 3.32,
+            "coverage_80_pct": 81.81
+          },
+          {
+            "horizon": 7,
+            "mae": 15.5,
+            "rmse": 20.2,
+            "mape_pct": 3.37,
+            "coverage_80_pct": 81.61
+          },
+          {
+            "horizon": 8,
+            "mae": 15.68,
+            "rmse": 20.42,
+            "mape_pct": 3.41,
+            "coverage_80_pct": 81.01
+          },
+          {
+            "horizon": 9,
+            "mae": 15.86,
+            "rmse": 20.63,
+            "mape_pct": 3.45,
+            "coverage_80_pct": 81.27
+          },
+          {
+            "horizon": 10,
+            "mae": 16.03,
+            "rmse": 20.83,
+            "mape_pct": 3.48,
+            "coverage_80_pct": 81.87
+          },
+          {
+            "horizon": 11,
+            "mae": 16.14,
+            "rmse": 20.97,
+            "mape_pct": 3.51,
+            "coverage_80_pct": 81.76
+          },
+          {
+            "horizon": 12,
+            "mae": 16.21,
+            "rmse": 21.06,
+            "mape_pct": 3.52,
+            "coverage_80_pct": 81.84
+          },
+          {
+            "horizon": 13,
+            "mae": 16.27,
+            "rmse": 21.14,
+            "mape_pct": 3.54,
+            "coverage_80_pct": 81.76
+          },
+          {
+            "horizon": 14,
+            "mae": 16.34,
+            "rmse": 21.21,
+            "mape_pct": 3.55,
+            "coverage_80_pct": 82.1
+          },
+          {
+            "horizon": 15,
+            "mae": 16.39,
+            "rmse": 21.3,
+            "mape_pct": 3.56,
+            "coverage_80_pct": 82.02
+          },
+          {
+            "horizon": 16,
+            "mae": 16.43,
+            "rmse": 21.37,
+            "mape_pct": 3.57,
+            "coverage_80_pct": 82.23
+          },
+          {
+            "horizon": 17,
+            "mae": 16.45,
+            "rmse": 21.41,
+            "mape_pct": 3.58,
+            "coverage_80_pct": 82.46
+          },
+          {
+            "horizon": 18,
+            "mae": 16.46,
+            "rmse": 21.43,
+            "mape_pct": 3.58,
+            "coverage_80_pct": 82.46
+          },
+          {
+            "horizon": 19,
+            "mae": 16.48,
+            "rmse": 21.47,
+            "mape_pct": 3.58,
+            "coverage_80_pct": 82.6
+          },
+          {
+            "horizon": 20,
+            "mae": 16.49,
+            "rmse": 21.51,
+            "mape_pct": 3.58,
+            "coverage_80_pct": 83.04
+          },
+          {
+            "horizon": 21,
+            "mae": 16.5,
+            "rmse": 21.54,
+            "mape_pct": 3.58,
+            "coverage_80_pct": 83.04
+          },
+          {
+            "horizon": 22,
+            "mae": 16.53,
+            "rmse": 21.58,
+            "mape_pct": 3.59,
+            "coverage_80_pct": 83.19
+          },
+          {
+            "horizon": 23,
+            "mae": 16.58,
+            "rmse": 21.64,
+            "mape_pct": 3.6,
+            "coverage_80_pct": 83.25
+          },
+          {
+            "horizon": 24,
+            "mae": 16.67,
+            "rmse": 21.75,
+            "mape_pct": 3.62,
+            "coverage_80_pct": 83.27
+          },
+          {
+            "horizon": 25,
+            "mae": 16.76,
+            "rmse": 21.86,
+            "mape_pct": 3.64,
+            "coverage_80_pct": 83.22
+          },
+          {
+            "horizon": 26,
+            "mae": 16.82,
+            "rmse": 21.93,
+            "mape_pct": 3.65,
+            "coverage_80_pct": 83.19
+          },
+          {
+            "horizon": 27,
+            "mae": 16.84,
+            "rmse": 21.96,
+            "mape_pct": 3.65,
+            "coverage_80_pct": 83.3
+          },
+          {
+            "horizon": 28,
+            "mae": 16.84,
+            "rmse": 21.97,
+            "mape_pct": 3.65,
+            "coverage_80_pct": 83.82
+          },
+          {
+            "horizon": 29,
+            "mae": 16.85,
+            "rmse": 22.0,
+            "mape_pct": 3.66,
+            "coverage_80_pct": 84.0
+          },
+          {
+            "horizon": 30,
+            "mae": 16.89,
+            "rmse": 22.03,
+            "mape_pct": 3.66,
+            "coverage_80_pct": 84.08
+          },
+          {
+            "horizon": 31,
+            "mae": 16.92,
+            "rmse": 22.07,
+            "mape_pct": 3.67,
+            "coverage_80_pct": 84.55
+          },
+          {
+            "horizon": 32,
+            "mae": 16.96,
+            "rmse": 22.1,
+            "mape_pct": 3.68,
+            "coverage_80_pct": 84.58
+          },
+          {
+            "horizon": 33,
+            "mae": 17.0,
+            "rmse": 22.12,
+            "mape_pct": 3.69,
+            "coverage_80_pct": 84.63
+          },
+          {
+            "horizon": 34,
+            "mae": 17.04,
+            "rmse": 22.16,
+            "mape_pct": 3.7,
+            "coverage_80_pct": 84.63
+          },
+          {
+            "horizon": 35,
+            "mae": 17.07,
+            "rmse": 22.18,
+            "mape_pct": 3.7,
+            "coverage_80_pct": 84.71
+          },
+          {
+            "horizon": 36,
+            "mae": 17.09,
+            "rmse": 22.18,
+            "mape_pct": 3.71,
+            "coverage_80_pct": 84.84
+          },
+          {
+            "horizon": 37,
+            "mae": 17.1,
+            "rmse": 22.18,
+            "mape_pct": 3.71,
+            "coverage_80_pct": 85.36
+          },
+          {
+            "horizon": 38,
+            "mae": 17.11,
+            "rmse": 22.19,
+            "mape_pct": 3.71,
+            "coverage_80_pct": 85.49
+          },
+          {
+            "horizon": 39,
+            "mae": 17.13,
+            "rmse": 22.21,
+            "mape_pct": 3.71,
+            "coverage_80_pct": 85.33
+          },
+          {
+            "horizon": 40,
+            "mae": 17.14,
+            "rmse": 22.24,
+            "mape_pct": 3.71,
+            "coverage_80_pct": 85.62
+          },
+          {
+            "horizon": 41,
+            "mae": 17.15,
+            "rmse": 22.25,
+            "mape_pct": 3.72,
+            "coverage_80_pct": 85.8
+          },
+          {
+            "horizon": 42,
+            "mae": 17.16,
+            "rmse": 22.25,
+            "mape_pct": 3.72,
+            "coverage_80_pct": 86.03
+          },
+          {
+            "horizon": 43,
+            "mae": 17.17,
+            "rmse": 22.26,
+            "mape_pct": 3.72,
+            "coverage_80_pct": 85.9
+          },
+          {
+            "horizon": 44,
+            "mae": 17.18,
+            "rmse": 22.27,
+            "mape_pct": 3.72,
+            "coverage_80_pct": 86.06
+          },
+          {
+            "horizon": 45,
+            "mae": 17.19,
+            "rmse": 22.28,
+            "mape_pct": 3.72,
+            "coverage_80_pct": 86.09
+          },
+          {
+            "horizon": 46,
+            "mae": 17.2,
+            "rmse": 22.28,
+            "mape_pct": 3.72,
+            "coverage_80_pct": 86.16
+          },
+          {
+            "horizon": 47,
+            "mae": 17.22,
+            "rmse": 22.29,
+            "mape_pct": 3.72,
+            "coverage_80_pct": 86.22
+          },
+          {
+            "horizon": 48,
+            "mae": 17.25,
+            "rmse": 22.33,
+            "mape_pct": 3.73,
+            "coverage_80_pct": 86.32
+          },
+          {
+            "horizon": 49,
+            "mae": 17.3,
+            "rmse": 22.39,
+            "mape_pct": 3.74,
+            "coverage_80_pct": 86.35
+          },
+          {
+            "horizon": 50,
+            "mae": 17.35,
+            "rmse": 22.44,
+            "mape_pct": 3.75,
+            "coverage_80_pct": 86.32
+          },
+          {
+            "horizon": 51,
+            "mae": 17.38,
+            "rmse": 22.49,
+            "mape_pct": 3.76,
+            "coverage_80_pct": 86.24
+          },
+          {
+            "horizon": 52,
+            "mae": 17.41,
+            "rmse": 22.52,
+            "mape_pct": 3.76,
+            "coverage_80_pct": 86.14
+          },
+          {
+            "horizon": 53,
+            "mae": 17.44,
+            "rmse": 22.56,
+            "mape_pct": 3.77,
+            "coverage_80_pct": 86.35
+          },
+          {
+            "horizon": 54,
+            "mae": 17.47,
+            "rmse": 22.6,
+            "mape_pct": 3.77,
+            "coverage_80_pct": 86.35
+          },
+          {
+            "horizon": 55,
+            "mae": 17.48,
+            "rmse": 22.62,
+            "mape_pct": 3.78,
+            "coverage_80_pct": 86.35
+          },
+          {
+            "horizon": 56,
+            "mae": 17.5,
+            "rmse": 22.65,
+            "mape_pct": 3.78,
+            "coverage_80_pct": 86.37
+          },
+          {
+            "horizon": 57,
+            "mae": 17.53,
+            "rmse": 22.68,
+            "mape_pct": 3.79,
+            "coverage_80_pct": 86.32
+          },
+          {
+            "horizon": 58,
+            "mae": 17.56,
+            "rmse": 22.7,
+            "mape_pct": 3.79,
+            "coverage_80_pct": 86.19
+          },
+          {
+            "horizon": 59,
+            "mae": 17.58,
+            "rmse": 22.72,
+            "mape_pct": 3.8,
+            "coverage_80_pct": 86.27
+          },
+          {
+            "horizon": 60,
+            "mae": 17.59,
+            "rmse": 22.71,
+            "mape_pct": 3.8,
+            "coverage_80_pct": 86.48
+          },
+          {
+            "horizon": 61,
+            "mae": 17.59,
+            "rmse": 22.71,
+            "mape_pct": 3.8,
+            "coverage_80_pct": 86.66
+          },
+          {
+            "horizon": 62,
+            "mae": 17.6,
+            "rmse": 22.71,
+            "mape_pct": 3.8,
+            "coverage_80_pct": 86.74
+          },
+          {
+            "horizon": 63,
+            "mae": 17.62,
+            "rmse": 22.74,
+            "mape_pct": 3.81,
+            "coverage_80_pct": 87.0
+          },
+          {
+            "horizon": 64,
+            "mae": 17.64,
+            "rmse": 22.78,
+            "mape_pct": 3.81,
+            "coverage_80_pct": 87.05
+          },
+          {
+            "horizon": 65,
+            "mae": 17.66,
+            "rmse": 22.8,
+            "mape_pct": 3.81,
+            "coverage_80_pct": 86.95
+          },
+          {
+            "horizon": 66,
+            "mae": 17.67,
+            "rmse": 22.82,
+            "mape_pct": 3.82,
+            "coverage_80_pct": 86.92
+          },
+          {
+            "horizon": 67,
+            "mae": 17.69,
+            "rmse": 22.84,
+            "mape_pct": 3.82,
+            "coverage_80_pct": 86.89
+          },
+          {
+            "horizon": 68,
+            "mae": 17.71,
+            "rmse": 22.87,
+            "mape_pct": 3.82,
+            "coverage_80_pct": 86.76
+          },
+          {
+            "horizon": 69,
+            "mae": 17.74,
+            "rmse": 22.91,
+            "mape_pct": 3.83,
+            "coverage_80_pct": 86.61
+          },
+          {
+            "horizon": 70,
+            "mae": 17.77,
+            "rmse": 22.94,
+            "mape_pct": 3.84,
+            "coverage_80_pct": 86.61
+          },
+          {
+            "horizon": 71,
+            "mae": 17.79,
+            "rmse": 22.96,
+            "mape_pct": 3.84,
+            "coverage_80_pct": 86.58
+          },
+          {
+            "horizon": 72,
+            "mae": 17.81,
+            "rmse": 22.99,
+            "mape_pct": 3.84,
+            "coverage_80_pct": 86.69
+          }
+        ],
+        "mean_1h_to_72h": {
+          "mae": 16.82,
+          "rmse": 21.83,
+          "mape_pct": 3.64,
+          "coverage_80_pct": 84.61
+        }
+      }
+    },
+    "tft": {
+      "training": {
+        "n_params": 238667,
+        "best_epoch": 5,
+        "epochs_run": 11,
+        "best_val_quantile_loss": 0.10253,
+        "train_seconds": 64.8,
+        "estimated_energy_wh": 0.81,
+        "estimated_training_gco2": 0.352,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.20145,
+            "val_loss": 0.12398
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.10059,
+            "val_loss": 0.10591
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.08557,
+            "val_loss": 0.10352
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.07581,
+            "val_loss": 0.10414
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.07045,
+            "val_loss": 0.10253
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.06607,
+            "val_loss": 0.10289
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.06343,
+            "val_loss": 0.10635
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.06062,
+            "val_loss": 0.1037
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.05808,
+            "val_loss": 0.10763
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.05668,
+            "val_loss": 0.10772
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.05461,
+            "val_loss": 0.1075
+          }
+        ]
+      },
+      "test": {
+        "horizons": {
+          "24h": {
+            "point": {
+              "mae": 17.47,
+              "rmse": 23.23,
+              "mape_pct": 3.84,
+              "r2": 0.7659,
+              "bias": 7.25
+            },
+            "quantiles": {
+              "pinball_p10": 4.41,
+              "pinball_p50": 8.74,
+              "pinball_p90": 3.88,
+              "mean_pinball": 5.68,
+              "coverage_80_pct": 80.41,
+              "mean_pi80_width": 56.28
+            }
+          },
+          "48h": {
+            "point": {
+              "mae": 17.81,
+              "rmse": 23.71,
+              "mape_pct": 3.91,
+              "r2": 0.7555,
+              "bias": 7.18
+            },
+            "quantiles": {
+              "pinball_p10": 4.51,
+              "pinball_p50": 8.9,
+              "pinball_p90": 3.98,
+              "mean_pinball": 5.8,
+              "coverage_80_pct": 81.29,
+              "mean_pi80_width": 58.65
+            }
+          },
+          "72h": {
+            "point": {
+              "mae": 18.0,
+              "rmse": 23.95,
+              "mape_pct": 3.94,
+              "r2": 0.7488,
+              "bias": 6.9
+            },
+            "quantiles": {
+              "pinball_p10": 4.54,
+              "pinball_p50": 9.0,
+              "pinball_p90": 4.05,
+              "mean_pinball": 5.86,
+              "coverage_80_pct": 82.28,
+              "mean_pi80_width": 60.81
+            }
+          }
+        },
+        "hourly_curve": [
+          {
+            "horizon": 1,
+            "mae": 16.07,
+            "rmse": 21.11,
+            "mape_pct": 3.52,
+            "coverage_80_pct": 84.68
+          },
+          {
+            "horizon": 2,
+            "mae": 16.07,
+            "rmse": 21.23,
+            "mape_pct": 3.51,
+            "coverage_80_pct": 83.01
+          },
+          {
+            "horizon": 3,
+            "mae": 16.14,
+            "rmse": 21.41,
+            "mape_pct": 3.52,
+            "coverage_80_pct": 81.74
+          },
+          {
+            "horizon": 4,
+            "mae": 16.25,
+            "rmse": 21.6,
+            "mape_pct": 3.55,
+            "coverage_80_pct": 81.45
+          },
+          {
+            "horizon": 5,
+            "mae": 16.36,
+            "rmse": 21.78,
+            "mape_pct": 3.57,
+            "coverage_80_pct": 81.06
+          },
+          {
+            "horizon": 6,
+            "mae": 16.5,
+            "rmse": 21.99,
+            "mape_pct": 3.61,
+            "coverage_80_pct": 80.54
+          },
+          {
+            "horizon": 7,
+            "mae": 16.68,
+            "rmse": 22.23,
+            "mape_pct": 3.66,
+            "coverage_80_pct": 81.11
+          },
+          {
+            "horizon": 8,
+            "mae": 16.88,
+            "rmse": 22.48,
+            "mape_pct": 3.7,
+            "coverage_80_pct": 81.01
+          },
+          {
+            "horizon": 9,
+            "mae": 17.08,
+            "rmse": 22.74,
+            "mape_pct": 3.75,
+            "coverage_80_pct": 81.01
+          },
+          {
+            "horizon": 10,
+            "mae": 17.28,
+            "rmse": 22.99,
+            "mape_pct": 3.8,
+            "coverage_80_pct": 80.82
+          },
+          {
+            "horizon": 11,
+            "mae": 17.44,
+            "rmse": 23.18,
+            "mape_pct": 3.84,
+            "coverage_80_pct": 80.82
+          },
+          {
+            "horizon": 12,
+            "mae": 17.54,
+            "rmse": 23.31,
+            "mape_pct": 3.86,
+            "coverage_80_pct": 80.61
+          },
+          {
+            "horizon": 13,
+            "mae": 17.59,
+            "rmse": 23.38,
+            "mape_pct": 3.88,
+            "coverage_80_pct": 80.54
+          },
+          {
+            "horizon": 14,
+            "mae": 17.61,
+            "rmse": 23.4,
+            "mape_pct": 3.88,
+            "coverage_80_pct": 80.3
+          },
+          {
+            "horizon": 15,
+            "mae": 17.61,
+            "rmse": 23.39,
+            "mape_pct": 3.88,
+            "coverage_80_pct": 80.2
+          },
+          {
+            "horizon": 16,
+            "mae": 17.58,
+            "rmse": 23.35,
+            "mape_pct": 3.87,
+            "coverage_80_pct": 80.15
+          },
+          {
+            "horizon": 17,
+            "mae": 17.54,
+            "rmse": 23.29,
+            "mape_pct": 3.86,
+            "coverage_80_pct": 79.94
+          },
+          {
+            "horizon": 18,
+            "mae": 17.51,
+            "rmse": 23.25,
+            "mape_pct": 3.85,
+            "coverage_80_pct": 79.7
+          },
+          {
+            "horizon": 19,
+            "mae": 17.48,
+            "rmse": 23.21,
+            "mape_pct": 3.84,
+            "coverage_80_pct": 79.99
+          },
+          {
+            "horizon": 20,
+            "mae": 17.47,
+            "rmse": 23.18,
+            "mape_pct": 3.84,
+            "coverage_80_pct": 80.46
+          },
+          {
+            "horizon": 21,
+            "mae": 17.45,
+            "rmse": 23.17,
+            "mape_pct": 3.83,
+            "coverage_80_pct": 80.61
+          },
+          {
+            "horizon": 22,
+            "mae": 17.45,
+            "rmse": 23.18,
+            "mape_pct": 3.83,
+            "coverage_80_pct": 80.38
+          },
+          {
+            "horizon": 23,
+            "mae": 17.46,
+            "rmse": 23.2,
+            "mape_pct": 3.83,
+            "coverage_80_pct": 80.3
+          },
+          {
+            "horizon": 24,
+            "mae": 17.47,
+            "rmse": 23.23,
+            "mape_pct": 3.84,
+            "coverage_80_pct": 80.41
+          },
+          {
+            "horizon": 25,
+            "mae": 17.5,
+            "rmse": 23.28,
+            "mape_pct": 3.84,
+            "coverage_80_pct": 80.48
+          },
+          {
+            "horizon": 26,
+            "mae": 17.51,
+            "rmse": 23.31,
+            "mape_pct": 3.84,
+            "coverage_80_pct": 80.43
+          },
+          {
+            "horizon": 27,
+            "mae": 17.51,
+            "rmse": 23.33,
+            "mape_pct": 3.85,
+            "coverage_80_pct": 80.51
+          },
+          {
+            "horizon": 28,
+            "mae": 17.51,
+            "rmse": 23.35,
+            "mape_pct": 3.85,
+            "coverage_80_pct": 80.54
+          },
+          {
+            "horizon": 29,
+            "mae": 17.52,
+            "rmse": 23.37,
+            "mape_pct": 3.85,
+            "coverage_80_pct": 80.48
+          },
+          {
+            "horizon": 30,
+            "mae": 17.54,
+            "rmse": 23.39,
+            "mape_pct": 3.85,
+            "coverage_80_pct": 80.46
+          },
+          {
+            "horizon": 31,
+            "mae": 17.57,
+            "rmse": 23.42,
+            "mape_pct": 3.86,
+            "coverage_80_pct": 80.35
+          },
+          {
+            "horizon": 32,
+            "mae": 17.59,
+            "rmse": 23.44,
+            "mape_pct": 3.86,
+            "coverage_80_pct": 80.35
+          },
+          {
+            "horizon": 33,
+            "mae": 17.62,
+            "rmse": 23.47,
+            "mape_pct": 3.87,
+            "coverage_80_pct": 80.33
+          },
+          {
+            "horizon": 34,
+            "mae": 17.65,
+            "rmse": 23.5,
+            "mape_pct": 3.88,
+            "coverage_80_pct": 80.12
+          },
+          {
+            "horizon": 35,
+            "mae": 17.68,
+            "rmse": 23.52,
+            "mape_pct": 3.88,
+            "coverage_80_pct": 79.91
+          },
+          {
+            "horizon": 36,
+            "mae": 17.7,
+            "rmse": 23.54,
+            "mape_pct": 3.89,
+            "coverage_80_pct": 79.81
+          },
+          {
+            "horizon": 37,
+            "mae": 17.71,
+            "rmse": 23.56,
+            "mape_pct": 3.89,
+            "coverage_80_pct": 79.91
+          },
+          {
+            "horizon": 38,
+            "mae": 17.72,
+            "rmse": 23.57,
+            "mape_pct": 3.89,
+            "coverage_80_pct": 80.43
+          },
+          {
+            "horizon": 39,
+            "mae": 17.73,
+            "rmse": 23.58,
+            "mape_pct": 3.89,
+            "coverage_80_pct": 80.59
+          },
+          {
+            "horizon": 40,
+            "mae": 17.74,
+            "rmse": 23.59,
+            "mape_pct": 3.89,
+            "coverage_80_pct": 80.59
+          },
+          {
+            "horizon": 41,
+            "mae": 17.75,
+            "rmse": 23.61,
+            "mape_pct": 3.9,
+            "coverage_80_pct": 80.3
+          },
+          {
+            "horizon": 42,
+            "mae": 17.76,
+            "rmse": 23.63,
+            "mape_pct": 3.9,
+            "coverage_80_pct": 80.33
+          },
+          {
+            "horizon": 43,
+            "mae": 17.76,
+            "rmse": 23.64,
+            "mape_pct": 3.9,
+            "coverage_80_pct": 80.46
+          },
+          {
+            "horizon": 44,
+            "mae": 17.77,
+            "rmse": 23.65,
+            "mape_pct": 3.9,
+            "coverage_80_pct": 80.67
+          },
+          {
+            "horizon": 45,
+            "mae": 17.78,
+            "rmse": 23.66,
+            "mape_pct": 3.9,
+            "coverage_80_pct": 80.82
+          },
+          {
+            "horizon": 46,
+            "mae": 17.78,
+            "rmse": 23.67,
+            "mape_pct": 3.9,
+            "coverage_80_pct": 81.06
+          },
+          {
+            "horizon": 47,
+            "mae": 17.79,
+            "rmse": 23.69,
+            "mape_pct": 3.91,
+            "coverage_80_pct": 81.29
+          },
+          {
+            "horizon": 48,
+            "mae": 17.81,
+            "rmse": 23.71,
+            "mape_pct": 3.91,
+            "coverage_80_pct": 81.29
+          },
+          {
+            "horizon": 49,
+            "mae": 17.83,
+            "rmse": 23.73,
+            "mape_pct": 3.91,
+            "coverage_80_pct": 81.4
+          },
+          {
+            "horizon": 50,
+            "mae": 17.84,
+            "rmse": 23.75,
+            "mape_pct": 3.91,
+            "coverage_80_pct": 81.34
+          },
+          {
+            "horizon": 51,
+            "mae": 17.84,
+            "rmse": 23.75,
+            "mape_pct": 3.92,
+            "coverage_80_pct": 81.27
+          },
+          {
+            "horizon": 52,
+            "mae": 17.84,
+            "rmse": 23.76,
+            "mape_pct": 3.92,
+            "coverage_80_pct": 81.45
+          },
+          {
+            "horizon": 53,
+            "mae": 17.85,
+            "rmse": 23.76,
+            "mape_pct": 3.92,
+            "coverage_80_pct": 81.68
+          },
+          {
+            "horizon": 54,
+            "mae": 17.85,
+            "rmse": 23.77,
+            "mape_pct": 3.92,
+            "coverage_80_pct": 81.53
+          },
+          {
+            "horizon": 55,
+            "mae": 17.86,
+            "rmse": 23.78,
+            "mape_pct": 3.92,
+            "coverage_80_pct": 81.61
+          },
+          {
+            "horizon": 56,
+            "mae": 17.87,
+            "rmse": 23.79,
+            "mape_pct": 3.92,
+            "coverage_80_pct": 81.76
+          },
+          {
+            "horizon": 57,
+            "mae": 17.88,
+            "rmse": 23.8,
+            "mape_pct": 3.92,
+            "coverage_80_pct": 81.84
+          },
+          {
+            "horizon": 58,
+            "mae": 17.9,
+            "rmse": 23.82,
+            "mape_pct": 3.93,
+            "coverage_80_pct": 81.71
+          },
+          {
+            "horizon": 59,
+            "mae": 17.91,
+            "rmse": 23.84,
+            "mape_pct": 3.93,
+            "coverage_80_pct": 81.63
+          },
+          {
+            "horizon": 60,
+            "mae": 17.93,
+            "rmse": 23.85,
+            "mape_pct": 3.93,
+            "coverage_80_pct": 81.63
+          },
+          {
+            "horizon": 61,
+            "mae": 17.94,
+            "rmse": 23.87,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 81.63
+          },
+          {
+            "horizon": 62,
+            "mae": 17.96,
+            "rmse": 23.88,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 81.74
+          },
+          {
+            "horizon": 63,
+            "mae": 17.97,
+            "rmse": 23.9,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 81.81
+          },
+          {
+            "horizon": 64,
+            "mae": 17.97,
+            "rmse": 23.91,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 82.0
+          },
+          {
+            "horizon": 65,
+            "mae": 17.98,
+            "rmse": 23.92,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 82.02
+          },
+          {
+            "horizon": 66,
+            "mae": 17.97,
+            "rmse": 23.92,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 82.05
+          },
+          {
+            "horizon": 67,
+            "mae": 17.96,
+            "rmse": 23.92,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 82.07
+          },
+          {
+            "horizon": 68,
+            "mae": 17.96,
+            "rmse": 23.92,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 82.07
+          },
+          {
+            "horizon": 69,
+            "mae": 17.97,
+            "rmse": 23.92,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 82.1
+          },
+          {
+            "horizon": 70,
+            "mae": 17.98,
+            "rmse": 23.93,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 82.0
+          },
+          {
+            "horizon": 71,
+            "mae": 17.99,
+            "rmse": 23.94,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 82.15
+          },
+          {
+            "horizon": 72,
+            "mae": 18.0,
+            "rmse": 23.95,
+            "mape_pct": 3.94,
+            "coverage_80_pct": 82.28
+          }
+        ],
+        "mean_1h_to_72h": {
+          "mae": 17.56,
+          "rmse": 23.36,
+          "mape_pct": 3.85,
+          "coverage_80_pct": 81.04
+        }
+      }
+    }
+  }
+}

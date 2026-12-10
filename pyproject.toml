@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "turkiye-grid-carbon-optimizer"
+version = "0.1.0"
+description = "Carbon Footprint Optimization for AI and Data Centers in Turkiye via Grid Carbon Intensity Forecasting (24h-72h)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Irmak Yılmaz" }
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

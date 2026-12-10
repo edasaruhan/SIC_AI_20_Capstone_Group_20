@@ -1,0 +1,62 @@
+{
+  "raw_rows": 26304,
+  "source_columns": [
+    "lignite",
+    "blackCoal",
+    "importCoal",
+    "asphaltiteCoal",
+    "fueloil",
+    "naphta",
+    "lng",
+    "naturalGas",
+    "biomass",
+    "sun",
+    "geothermal",
+    "dammedHydro",
+    "river",
+    "wind",
+    "wasteheat"
+  ],
+  "negative_values_clipped": {
+    "sun": 99
+  },
+  "missing_hours_before_interpolation": 0,
+  "missing_hours_after_interpolation": 0,
+  "low_generation_hours_flagged": 73,
+  "low_generation_days": [
+    "2024-03-31",
+    "2024-04-10",
+    "2024-06-16",
+    "2025-03-02",
+    "2025-03-09",
+    "2025-03-16",
+    "2025-03-23",
+    "2025-03-30",
+    "2025-03-31",
+    "2025-04-20",
+    "2025-04-27",
+    "2025-05-04",
+    "2025-06-05",
+    "2025-06-06",
+    "2025-06-07",
+    "2025-06-08",
+    "2025-06-09",
+    "2025-09-21",
+    "2025-10-05",
+    "2025-11-09"
+  ],
+  "weather_missing_values_filled": 0,
+  "carbon_intensity_summary": {
+    "mean": 434.4,
+    "std": 64.72,
+    "min": 182.73,
+    "max": 609.63,
+    "yearly_mean": {
+      "2023": 439.53,
+      "2024": 422.97,
+      "2025": 440.74
+    }
+  },
+  "final_rows": 26304,
+  "final_columns": 74
+}

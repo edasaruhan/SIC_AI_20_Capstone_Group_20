@@ -1,0 +1,198 @@
+{
+  "era5_test_summary": {
+    "lightgbm": {
+      "24h": {
+        "mae": 14.5,
+        "rmse": 19.96,
+        "mape_pct": 3.17,
+        "r2": 0.827,
+        "bias": 4.39,
+        "rmse_improvement_vs_naive_pct": 44.66
+      },
+      "48h": {
+        "mae": 16.19,
+        "rmse": 21.38,
+        "mape_pct": 3.54,
+        "r2": 0.8004,
+        "bias": 5.69,
+        "rmse_improvement_vs_naive_pct": 51.45
+      },
+      "72h": {
+        "mae": 17.13,
+        "rmse": 22.6,
+        "mape_pct": 3.75,
+        "r2": 0.7765,
+        "bias": 6.9,
+        "rmse_improvement_vs_naive_pct": 48.74
+      }
+    },
+    "xgboost": {
+      "24h": {
+        "mae": 14.85,
+        "rmse": 20.34,
+        "mape_pct": 3.25,
+        "r2": 0.8203,
+        "bias": 4.98,
+        "rmse_improvement_vs_naive_pct": 43.61
+      },
+      "48h": {
+        "mae": 17.0,
+        "rmse": 22.78,
+        "mape_pct": 3.73,
+        "r2": 0.7736,
+        "bias": 7.21,
+        "rmse_improvement_vs_naive_pct": 48.27
+      },
+      "72h": {
+        "mae": 17.04,
+        "rmse": 22.34,
+        "mape_pct": 3.72,
+        "r2": 0.7816,
+        "bias": 6.21,
+        "rmse_improvement_vs_naive_pct": 49.33
+      }
+    },
+    "cnn_lstm": {
+      "24h": {
+        "mae": 16.67,
+        "rmse": 21.75,
+        "mape_pct": 3.62,
+        "r2": 0.7949,
+        "bias": 4.21
+      },
+      "48h": {
+        "mae": 17.25,
+        "rmse": 22.33,
+        "mape_pct": 3.73,
+        "r2": 0.7831,
+        "bias": 2.57
+      },
+      "72h": {
+        "mae": 17.81,
+        "rmse": 22.99,
+        "mape_pct": 3.84,
+        "r2": 0.7686,
+        "bias": 1.54
+      }
+    },
+    "tft": {
+      "24h": {
+        "mae": 17.47,
+        "rmse": 23.23,
+        "mape_pct": 3.84,
+        "r2": 0.7659,
+        "bias": 7.25
+      },
+      "48h": {
+        "mae": 17.81,
+        "rmse": 23.71,
+        "mape_pct": 3.91,
+        "r2": 0.7555,
+        "bias": 7.18
+      },
+      "72h": {
+        "mae": 18.0,
+        "rmse": 23.95,
+        "mape_pct": 3.94,
+        "r2": 0.7488,
+        "bias": 6.9
+      }
+    }
+  },
+  "historical_forecast_stress_test": {
+    "lightgbm": {
+      "24h": {
+        "mae": 17.48,
+        "rmse": 23.36,
+        "mape_pct": 3.8,
+        "r2": 0.7628,
+        "bias": 9.14
+      },
+      "48h": {
+        "mae": 19.53,
+        "rmse": 25.34,
+        "mape_pct": 4.24,
+        "r2": 0.7196,
+        "bias": 10.97
+      },
+      "72h": {
+        "mae": 20.43,
+        "rmse": 26.83,
+        "mape_pct": 4.44,
+        "r2": 0.685,
+        "bias": 12.49
+      }
+    },
+    "xgboost": {
+      "24h": {
+        "mae": 18.02,
+        "rmse": 23.98,
+        "mape_pct": 3.92,
+        "r2": 0.7501,
+        "bias": 9.98
+      },
+      "48h": {
+        "mae": 20.65,
+        "rmse": 27.02,
+        "mape_pct": 4.5,
+        "r2": 0.6814,
+        "bias": 12.68
+      },
+      "72h": {
+        "mae": 20.07,
+        "rmse": 26.21,
+        "mape_pct": 4.36,
+        "r2": 0.6993,
+        "bias": 11.66
+      }
+    },
+    "cnn_lstm": {
+      "24h": {
+        "mae": 20.27,
+        "rmse": 26.13,
+        "mape_pct": 4.36,
+        "r2": 0.7039,
+        "bias": 10.06
+      },
+      "48h": {
+        "mae": 20.81,
+        "rmse": 26.76,
+        "mape_pct": 4.47,
+        "r2": 0.6886,
+        "bias": 9.39
+      },
+      "72h": {
+        "mae": 21.26,
+        "rmse": 27.28,
+        "mape_pct": 4.56,
+        "r2": 0.6743,
+        "bias": 8.73
+      }
+    },
+    "tft": {
+      "24h": {
+        "mae": 20.36,
+        "rmse": 26.87,
+        "mape_pct": 4.42,
+        "r2": 0.6868,
+        "bias": 11.73
+      },
+      "48h": {
+        "mae": 20.56,
+        "rmse": 27.2,
+        "mape_pct": 4.47,
+        "r2": 0.6782,
+        "bias": 11.65
+      },
+      "72h": {
+        "mae": 20.65,
+        "rmse": 27.35,
+        "mape_pct": 4.48,
+        "r2": 0.6726,
+        "bias": 11.33
+      }
+    }
+  },
+  "best_model_under_historical_forecast": "lightgbm",
+  "m3_best_model_under_10pct_mape": true
+}

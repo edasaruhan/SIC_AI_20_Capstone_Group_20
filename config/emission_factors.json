@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "source": "IPCC AR5 WGIII Annex III (2014) - Lifecycle GHG Emission Factors",
+    "unit": "gCO2eq/kWh",
+    "national_reference": {
+      "source": "Republic of Turkiye Ministry of Energy and Natural Resources (ETKB, EVÇED, 2025)",
+      "average_generation_ef_gco2_per_kwh": 434.0
+    }
+  },
+  "emission_factors_gco2_per_kwh": {
+    "lignite": 820.0,
+    "blackCoal": 820.0,
+    "importCoal": 820.0,
+    "asphaltiteCoal": 820.0,
+    "fueloil": 733.0,
+    "naphta": 650.0,
+    "lng": 490.0,
+    "naturalGas": 490.0,
+    "biomass": 230.0,
+    "sun": 48.0,
+    "geothermal": 38.0,
+    "dammedHydro": 24.0,
+    "river": 24.0,
+    "wind": 11.0,
+    "wasteheat": 0.0
+  },
+  "turkish_column_aliases": {
+    "Linyit": "lignite",
+    "Taş Kömür": "blackCoal",
+    "Taş Kömürü": "blackCoal",
+    "İthal Kömür": "importCoal",
+    "Asfaltit Kömür": "asphaltiteCoal",
+    "Fuel Oil": "fueloil",
+    "Nafta": "naphta",
+    "LNG": "lng",
+    "Doğal Gaz": "naturalGas",
+    "Doğalgaz": "naturalGas",
+    "Biyokütle": "biomass",
+    "Güneş": "sun",
+    "Jeotermal": "geothermal",
+    "Barajlı": "dammedHydro",
+    "Akarsu": "river",
+    "Rüzgar": "wind",
+    "Atık Isı": "wasteheat"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "mean_daily_swing_gco2": 89.6,
+  "mean_daily_swing_pct_of_daily_max": 18.5,
+  "cleanest_hour_avg": 19,
+  "dirtiest_hour_avg": 6,
+  "seasonal_mean": {
+    "Autumn": 477.3,
+    "Spring": 376.9,
+    "Summer": 431.9,
+    "Winter": 452.3
+  },
+  "correlation_with_ci": {
+    "share_renewable": -0.963,
+    "share_hydro_dam": -0.675,
+    "share_wind": -0.449,
+    "wind100_mean": -0.401,
+    "konya_cloud_cover": -0.193,
+    "temp_ankara": -0.17,
+    "solar_radiation_mean": -0.165,
+    "share_solar": -0.104,
+    "domestic_generation_mwh": 0.029,
+    "share_gas": 0.629,
+    "share_coal": 0.772
+  },
+  "autocorrelation": {
+    "lag_1h": 0.983,
+    "lag_24h": 0.848,
+    "lag_48h": 0.756,
+    "lag_72h": 0.712,
+    "lag_168h": 0.705
+  },
+  "mean_renewable_share_pct": 40.1
+}

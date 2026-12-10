@@ -1,0 +1,17 @@
+.git/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+mlruns/
+mlflow.db*
+data/raw/
+data/external/
+notebooks/
+docs/
+*.docx
+.env
+.eptr2-tgt
+frontend/node_modules/
+frontend/dist/

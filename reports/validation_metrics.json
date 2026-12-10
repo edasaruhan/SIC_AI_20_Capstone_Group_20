@@ -1,0 +1,50 @@
+{
+  "overall": {
+    "hours": 26301,
+    "mean_ours": 434.39,
+    "mean_electricity_maps": 432.87,
+    "average_difference_pct": 0.35,
+    "mae": 2.24,
+    "rmse": 3.67,
+    "mape_pct": 0.53,
+    "bias": 1.52,
+    "pearson_r": 0.9987
+  },
+  "by_year": {
+    "2023": {
+      "hours": 8757,
+      "mean_ours": 439.5,
+      "mean_electricity_maps": 437.04,
+      "average_difference_pct": 0.56,
+      "mae": 2.71,
+      "rmse": 3.23,
+      "mape_pct": 0.62,
+      "bias": 2.45,
+      "pearson_r": 0.9995
+    },
+    "2024": {
+      "hours": 8784,
+      "mean_ours": 422.97,
+      "mean_electricity_maps": 421.93,
+      "average_difference_pct": 0.25,
+      "mae": 1.96,
+      "rmse": 2.8,
+      "mape_pct": 0.48,
+      "bias": 1.04,
+      "pearson_r": 0.9992
+    },
+    "2025": {
+      "hours": 8760,
+      "mean_ours": 440.74,
+      "mean_electricity_maps": 439.67,
+      "average_difference_pct": 0.24,
+      "mae": 2.03,
+      "rmse": 4.7,
+      "mape_pct": 0.49,
+      "bias": 1.07,
+      "pearson_r": 0.9974
+    }
+  },
+  "em_estimated_hours": 68,
+  "m1_average_difference_under_5pct": true
+}

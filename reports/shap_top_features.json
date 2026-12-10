@@ -1,0 +1,86 @@
+{
+  "h24_top10": [
+    {
+      "feature": "carbon_intensity",
+      "mean_abs_shap": 20.224
+    },
+    {
+      "feature": "ci_same_hour_last_day",
+      "mean_abs_shap": 10.312
+    },
+    {
+      "feature": "target_wind100_mean",
+      "mean_abs_shap": 8.079
+    },
+    {
+      "feature": "target_wind100_cubed_mean",
+      "mean_abs_shap": 3.914
+    },
+    {
+      "feature": "share_wind_lag1",
+      "mean_abs_shap": 3.255
+    },
+    {
+      "feature": "ci_same_hour_last_week",
+      "mean_abs_shap": 2.63
+    },
+    {
+      "feature": "share_wind_lag2",
+      "mean_abs_shap": 2.532
+    },
+    {
+      "feature": "target_balikesir_wind_speed_100m",
+      "mean_abs_shap": 2.504
+    },
+    {
+      "feature": "share_renewable_roll168_min",
+      "mean_abs_shap": 2.136
+    },
+    {
+      "feature": "share_renewable_roll168_mean",
+      "mean_abs_shap": 2.115
+    }
+  ],
+  "h72_top10": [
+    {
+      "feature": "target_wind100_mean",
+      "mean_abs_shap": 14.003
+    },
+    {
+      "feature": "share_renewable_roll168_mean",
+      "mean_abs_shap": 8.565
+    },
+    {
+      "feature": "carbon_intensity",
+      "mean_abs_shap": 6.618
+    },
+    {
+      "feature": "ci_same_hour_last_week",
+      "mean_abs_shap": 5.805
+    },
+    {
+      "feature": "origin_doy_sin",
+      "mean_abs_shap": 5.332
+    },
+    {
+      "feature": "share_hydro_dam_lag24",
+      "mean_abs_shap": 4.223
+    },
+    {
+      "feature": "share_hydro_dam_lag48",
+      "mean_abs_shap": 4.055
+    },
+    {
+      "feature": "target_konya_wind_speed_100m",
+      "mean_abs_shap": 3.009
+    },
+    {
+      "feature": "share_renewable_roll168_min",
+      "mean_abs_shap": 2.704
+    },
+    {
+      "feature": "share_hydro_dam_lag168",
+      "mean_abs_shap": 2.562
+    }
+  ]
+}

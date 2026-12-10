@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  /* VOLT // ANKARA — Sovereign AI Data Center & Turkiye Grid Ops Palette */
+  --bg-light: #f6f8fa;
+  --bg-dark: #090c10;
+  --surface-light: #ffffff;
+  --surface-dark: #10151c;
+  --surface-subtle-light: #eef2f6;
+  --surface-subtle-dark: #161d26;
+  --border-light: #d8e0e8;
+  --border-dark: #222c3a;
+  --ink-light: #0f172a;
+  --ink-dark: #f1f5f9;
+  --muted-light: #526071;
+  --muted-dark: #8b9bb0;
+  --accent-light: #059669;
+  --accent-dark: #10b981;
+  --accent-soft-light: #d1fae5;
+  --accent-soft-dark: #063527;
+  --solar-light: #d97706;
+  --solar-dark: #f59e0b;
+  --wind-light: #0284c7;
+  --wind-dark: #22d3ee;
+  --warn-light: #dc2626;
+  --warn-dark: #fb923c;
+  --baseline-light: #64748b;
+  --baseline-dark: #64748b;
+
+  /* Default dark-first ops room with light-dark() adaptation */
+  --bg: var(--bg-dark);
+  --surface: var(--surface-dark);
+  --surface-subtle: var(--surface-subtle-dark);
+  --border: var(--border-dark);
+  --ink: var(--ink-dark);
+  --muted: var(--muted-dark);
+  --accent: var(--accent-dark);
+  --accent-soft: var(--accent-soft-dark);
+  --solar: var(--solar-dark);
+  --wind: var(--wind-dark);
+  --warn: var(--warn-dark);
+  --baseline: var(--baseline-dark);
+  --scrollbar-track: #0d1218;
+  --scrollbar-thumb: #334155;
+
+  @media (prefers-color-scheme: light) {
+    --bg: var(--bg-light);
+    --surface: var(--surface-light);
+    --surface-subtle: var(--surface-subtle-light);
+    --border: var(--border-light);
+    --ink: var(--ink-light);
+    --muted: var(--muted-light);
+    --accent: var(--accent-light);
+    --accent-soft: var(--accent-soft-light);
+    --solar: var(--solar-light);
+    --wind: var(--wind-light);
+    --warn: var(--warn-light);
+    --baseline: var(--baseline-light);
+    --scrollbar-track: #edf1f5;
+    --scrollbar-thumb: #94a3b8;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --solar: light-dark(var(--solar-light), var(--solar-dark));
+    --wind: light-dark(var(--wind-light), var(--wind-dark));
+    --warn: light-dark(var(--warn-light), var(--warn-dark));
+    --baseline: light-dark(var(--baseline-light), var(--baseline-dark));
+    --scrollbar-track: light-dark(#edf1f5, #0d1218);
+    --scrollbar-thumb: light-dark(#94a3b8, #334155);
+  }
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Manual light/dark override via data-theme on html */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-subtle: var(--surface-subtle-light);
+  --border: var(--border-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --accent: var(--accent-light);
+  --accent-soft: var(--accent-soft-light);
+  --solar: var(--solar-light);
+  --wind: var(--wind-light);
+  --warn: var(--warn-light);
+  --baseline: var(--baseline-light);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--bg-dark);
+  --surface: var(--surface-dark);
+  --surface-subtle: var(--surface-subtle-dark);
+  --border: var(--border-dark);
+  --ink: var(--ink-dark);
+  --muted: var(--muted-dark);
+  --accent: var(--accent-dark);
+  --accent-soft: var(--accent-soft-dark);
+  --solar: var(--solar-dark);
+  --wind: var(--wind-dark);
+  --warn: var(--warn-dark);
+  --baseline: var(--baseline-dark);
+}
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dot-matrix telemetry backdrop for the live Turkiye map frame */
+.bg-ops-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--border) 90%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-grid-flow {
+  stroke-dasharray: 5 9;
+  animation: flow-dash 1.25s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-grid-flow {
+    animation: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* High-contrast accessible focus ring (:focus-visible only) */
+:where(a:any-link, button, input, select, [role="slider"], [role="tab"], [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Accessible Responsive Table with sticky header & container-query stacking */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(360px, 55vh);
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.schedule-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--surface-subtle);
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.schedule-table tbody tr:last-child th,
+.schedule-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.schedule-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--surface);
+  font-weight: 500;
+}
+
+@container (width < 540px) {
+  .schedule-table,
+  .schedule-table thead,
+  .schedule-table tbody,
+  .schedule-table tr,
+  .schedule-table th,
+  .schedule-table td {
+    display: block;
+  }
+
+  .schedule-table thead {
+    display: none;
+  }
+
+  .schedule-table tr {
+    margin: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .schedule-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--surface-subtle);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .schedule-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .schedule-table td:nth-child(2)::before {
+    content: var(--label-2) ": ";
+    color: var(--muted);
+  }
+  .schedule-table td:nth-child(3)::before {
+    content: var(--label-3) ": ";
+    color: var(--muted);
+  }
+  .schedule-table td:nth-child(4)::before {
+    content: var(--label-4) ": ";
+    color: var(--muted);
+  }
+  .schedule-table td:nth-child(5)::before {
+    content: var(--label-5) ": ";
+    color: var(--muted);
+  }
+}
+
+/* cmdk minimal styling */
+[cmdk-root] {
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+[cmdk-input] {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  outline: none;
+}
+
+[cmdk-list] {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 0.375rem;
+}
+
+[cmdk-group-heading] {
+  padding: 0.375rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+[cmdk-item] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+[cmdk-item][data-selected="true"] {
+  background: var(--surface-subtle);
+}
+
+[cmdk-empty] {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}

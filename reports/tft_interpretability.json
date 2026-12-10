@@ -1,0 +1,440 @@
+{
+  "past_variable_importance": [
+    {
+      "feature": "carbon_intensity",
+      "weight": 0.1143
+    },
+    {
+      "feature": "share_solar",
+      "weight": 0.0934
+    },
+    {
+      "feature": "domestic_generation_mwh",
+      "weight": 0.08
+    },
+    {
+      "feature": "share_gas",
+      "weight": 0.0795
+    },
+    {
+      "feature": "share_coal",
+      "weight": 0.0652
+    },
+    {
+      "feature": "temp_ankara",
+      "weight": 0.0473
+    },
+    {
+      "feature": "share_wind",
+      "weight": 0.0452
+    },
+    {
+      "feature": "dow_sin",
+      "weight": 0.0436
+    },
+    {
+      "feature": "doy_cos",
+      "weight": 0.0425
+    },
+    {
+      "feature": "solar_radiation_mean",
+      "weight": 0.041
+    },
+    {
+      "feature": "dow_cos",
+      "weight": 0.0395
+    },
+    {
+      "feature": "hour_cos",
+      "weight": 0.0383
+    },
+    {
+      "feature": "wind100_mean",
+      "weight": 0.0367
+    },
+    {
+      "feature": "konya_cloud_cover",
+      "weight": 0.034
+    },
+    {
+      "feature": "is_weekend",
+      "weight": 0.0318
+    },
+    {
+      "feature": "hour_sin",
+      "weight": 0.0315
+    },
+    {
+      "feature": "wind100_cubed_mean",
+      "weight": 0.0293
+    },
+    {
+      "feature": "is_holiday",
+      "weight": 0.0253
+    },
+    {
+      "feature": "is_bayram",
+      "weight": 0.025
+    },
+    {
+      "feature": "share_hydro_dam",
+      "weight": 0.0207
+    },
+    {
+      "feature": "share_renewable",
+      "weight": 0.0164
+    },
+    {
+      "feature": "share_hydro_river",
+      "weight": 0.0103
+    },
+    {
+      "feature": "doy_sin",
+      "weight": 0.0091
+    }
+  ],
+  "future_variable_importance": [
+    {
+      "feature": "hour_cos",
+      "weight": 0.0518
+    },
+    {
+      "feature": "hour_sin",
+      "weight": 0.0446
+    },
+    {
+      "feature": "is_weekend",
+      "weight": 0.04
+    },
+    {
+      "feature": "doy_cos",
+      "weight": 0.0373
+    },
+    {
+      "feature": "balikesir_wind_speed_10m",
+      "weight": 0.0339
+    },
+    {
+      "feature": "balikesir_temperature_2m",
+      "weight": 0.0306
+    },
+    {
+      "feature": "ankara_temperature_2m",
+      "weight": 0.03
+    },
+    {
+      "feature": "canakkale_cloud_cover",
+      "weight": 0.0285
+    },
+    {
+      "feature": "konya_temperature_2m",
+      "weight": 0.028
+    },
+    {
+      "feature": "izmir_temperature_2m",
+      "weight": 0.0279
+    },
+    {
+      "feature": "ankara_cloud_cover",
+      "weight": 0.0276
+    },
+    {
+      "feature": "balikesir_wind_speed_100m",
+      "weight": 0.0275
+    },
+    {
+      "feature": "konya_wind_speed_100m",
+      "weight": 0.0264
+    },
+    {
+      "feature": "dow_sin",
+      "weight": 0.026
+    },
+    {
+      "feature": "canakkale_wind_speed_10m",
+      "weight": 0.0244
+    },
+    {
+      "feature": "izmir_wind_speed_100m",
+      "weight": 0.0243
+    },
+    {
+      "feature": "izmir_cloud_cover",
+      "weight": 0.0239
+    },
+    {
+      "feature": "dow_cos",
+      "weight": 0.0232
+    },
+    {
+      "feature": "temp_ankara",
+      "weight": 0.0229
+    },
+    {
+      "feature": "wind100_mean",
+      "weight": 0.0227
+    },
+    {
+      "feature": "konya_direct_radiation",
+      "weight": 0.0227
+    },
+    {
+      "feature": "canakkale_wind_speed_100m",
+      "weight": 0.0224
+    },
+    {
+      "feature": "ankara_wind_speed_100m",
+      "weight": 0.0222
+    },
+    {
+      "feature": "wind100_cubed_mean",
+      "weight": 0.0207
+    },
+    {
+      "feature": "canakkale_temperature_2m",
+      "weight": 0.0206
+    },
+    {
+      "feature": "ankara_direct_radiation",
+      "weight": 0.0203
+    },
+    {
+      "feature": "izmir_direct_radiation",
+      "weight": 0.0203
+    },
+    {
+      "feature": "balikesir_cloud_cover",
+      "weight": 0.0186
+    },
+    {
+      "feature": "konya_wind_speed_10m",
+      "weight": 0.0184
+    },
+    {
+      "feature": "ankara_shortwave_radiation",
+      "weight": 0.018
+    },
+    {
+      "feature": "is_holiday",
+      "weight": 0.0179
+    },
+    {
+      "feature": "konya_cloud_cover",
+      "weight": 0.0176
+    },
+    {
+      "feature": "balikesir_shortwave_radiation",
+      "weight": 0.0175
+    },
+    {
+      "feature": "konya_shortwave_radiation",
+      "weight": 0.0173
+    },
+    {
+      "feature": "canakkale_shortwave_radiation",
+      "weight": 0.0159
+    },
+    {
+      "feature": "izmir_shortwave_radiation",
+      "weight": 0.0158
+    },
+    {
+      "feature": "izmir_wind_speed_10m",
+      "weight": 0.0154
+    },
+    {
+      "feature": "canakkale_direct_radiation",
+      "weight": 0.0147
+    },
+    {
+      "feature": "ankara_wind_speed_10m",
+      "weight": 0.0147
+    },
+    {
+      "feature": "solar_radiation_mean",
+      "weight": 0.0146
+    },
+    {
+      "feature": "balikesir_direct_radiation",
+      "weight": 0.0144
+    },
+    {
+      "feature": "is_bayram",
+      "weight": 0.0133
+    },
+    {
+      "feature": "doy_sin",
+      "weight": 0.0054
+    }
+  ],
+  "attn_mean_over_history_168h": [
+    0.00414,
+    0.00414,
+    0.00418,
+    0.00426,
+    0.00434,
+    0.00444,
+    0.00452,
+    0.0046,
+    0.00467,
+    0.00473,
+    0.00478,
+    0.00483,
+    0.00486,
+    0.00489,
+    0.00492,
+    0.00495,
+    0.00497,
+    0.005,
+    0.00501,
+    0.00503,
+    0.00504,
+    0.00504,
+    0.00505,
+    0.00505,
+    0.00505,
+    0.00506,
+    0.00506,
+    0.00506,
+    0.00505,
+    0.00505,
+    0.00505,
+    0.00505,
+    0.00505,
+    0.00504,
+    0.00504,
+    0.00504,
+    0.00503,
+    0.00503,
+    0.00503,
+    0.00503,
+    0.00503,
+    0.00504,
+    0.00504,
+    0.00504,
+    0.00504,
+    0.00503,
+    0.00503,
+    0.00503,
+    0.00503,
+    0.00503,
+    0.00503,
+    0.00502,
+    0.00502,
+    0.00502,
+    0.00502,
+    0.00501,
+    0.00501,
+    0.00501,
+    0.005,
+    0.005,
+    0.005,
+    0.00499,
+    0.00499,
+    0.00499,
+    0.00499,
+    0.00499,
+    0.00499,
+    0.00499,
+    0.00499,
+    0.00499,
+    0.00498,
+    0.00498,
+    0.00498,
+    0.00498,
+    0.00498,
+    0.00497,
+    0.00497,
+    0.00497,
+    0.00497,
+    0.00497,
+    0.00497,
+    0.00496,
+    0.00496,
+    0.00496,
+    0.00496,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00495,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00494,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00495,
+    0.00496,
+    0.00496,
+    0.00496,
+    0.00496,
+    0.00496,
+    0.00496,
+    0.00496,
+    0.00497,
+    0.00497,
+    0.00497,
+    0.00498,
+    0.00498,
+    0.00498,
+    0.00499,
+    0.00499,
+    0.00499,
+    0.005,
+    0.00501,
+    0.00501,
+    0.00502,
+    0.00503,
+    0.00503,
+    0.00504,
+    0.00504,
+    0.00505,
+    0.00505,
+    0.00505,
+    0.00506,
+    0.00506,
+    0.00507,
+    0.00507,
+    0.00508,
+    0.00508,
+    0.00509,
+    0.0051,
+    0.00511,
+    0.00512,
+    0.00514,
+    0.00515,
+    0.00517,
+    0.00519
+  ]
+}
