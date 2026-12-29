@@ -455,11 +455,17 @@ def run_thermal_water_nexus() -> dict:
             "liquid_dry_cooler": simulate_city_thermal_nexus(df_2025, meta["temp_col"], "liquid_dry_cooler"),
         }
 
+    diurnal_by_city = {
+        key: compute_summer_diurnal_paradox(df_2025, meta["temp_col"])
+        for key, meta in CITIES.items()
+    }
+
     report = {
         "evaluation_year": 2025,
         "n_hours": int(len(df_2025)),
         "job_spec": {"duration_hours": 8, "deadline_hours": 48, "policy": "pause_resume"},
-        "summer_diurnal_paradox_ankara": compute_summer_diurnal_paradox(df_2025, "ankara_temperature_2m"),
+        "summer_diurnal_paradox_ankara": diurnal_by_city["ankara"],
+        "summer_diurnal_by_city": diurnal_by_city,
         "cities": cities_out,
         "facility_10mw_ankara_nexus": compute_10mw_water_and_carbon_nexus(df_2025, "ankara"),
     }

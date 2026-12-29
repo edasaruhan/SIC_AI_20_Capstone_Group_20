@@ -248,6 +248,734 @@
       "eff_ci_liq": 460.1
     }
   ],
+  "summer_diurnal_by_city": {
+    "ankara": [
+      {
+        "hour": 0,
+        "temp_c": 22.47,
+        "grid_ci": 433.1,
+        "pue_evap": 1.307,
+        "wue_evap_l_kwh": 0.702,
+        "eff_ci_evap": 566.7,
+        "pue_liq": 1.097,
+        "eff_ci_liq": 475.2
+      },
+      {
+        "hour": 1,
+        "temp_c": 21.44,
+        "grid_ci": 448.4,
+        "pue_evap": 1.292,
+        "wue_evap_l_kwh": 0.655,
+        "eff_ci_evap": 579.5,
+        "pue_liq": 1.092,
+        "eff_ci_liq": 489.7
+      },
+      {
+        "hour": 2,
+        "temp_c": 20.47,
+        "grid_ci": 461.1,
+        "pue_evap": 1.278,
+        "wue_evap_l_kwh": 0.611,
+        "eff_ci_evap": 589.8,
+        "pue_liq": 1.088,
+        "eff_ci_liq": 501.6
+      },
+      {
+        "hour": 3,
+        "temp_c": 19.63,
+        "grid_ci": 468.4,
+        "pue_evap": 1.267,
+        "wue_evap_l_kwh": 0.574,
+        "eff_ci_evap": 593.9,
+        "pue_liq": 1.084,
+        "eff_ci_liq": 507.8
+      },
+      {
+        "hour": 4,
+        "temp_c": 18.91,
+        "grid_ci": 473.0,
+        "pue_evap": 1.258,
+        "wue_evap_l_kwh": 0.542,
+        "eff_ci_evap": 595.7,
+        "pue_liq": 1.081,
+        "eff_ci_liq": 511.4
+      },
+      {
+        "hour": 5,
+        "temp_c": 18.25,
+        "grid_ci": 479.2,
+        "pue_evap": 1.251,
+        "wue_evap_l_kwh": 0.513,
+        "eff_ci_evap": 599.7,
+        "pue_liq": 1.079,
+        "eff_ci_liq": 517.0
+      },
+      {
+        "hour": 6,
+        "temp_c": 17.8,
+        "grid_ci": 478.6,
+        "pue_evap": 1.245,
+        "wue_evap_l_kwh": 0.493,
+        "eff_ci_evap": 596.6,
+        "pue_liq": 1.077,
+        "eff_ci_liq": 515.5
+      },
+      {
+        "hour": 7,
+        "temp_c": 18.81,
+        "grid_ci": 466.3,
+        "pue_evap": 1.256,
+        "wue_evap_l_kwh": 0.538,
+        "eff_ci_evap": 586.5,
+        "pue_liq": 1.08,
+        "eff_ci_liq": 503.7
+      },
+      {
+        "hour": 8,
+        "temp_c": 20.98,
+        "grid_ci": 448.3,
+        "pue_evap": 1.284,
+        "wue_evap_l_kwh": 0.634,
+        "eff_ci_evap": 576.2,
+        "pue_liq": 1.089,
+        "eff_ci_liq": 488.3
+      },
+      {
+        "hour": 9,
+        "temp_c": 23.28,
+        "grid_ci": 444.5,
+        "pue_evap": 1.319,
+        "wue_evap_l_kwh": 0.739,
+        "eff_ci_evap": 586.7,
+        "pue_liq": 1.1,
+        "eff_ci_liq": 489.0
+      },
+      {
+        "hour": 10,
+        "temp_c": 25.49,
+        "grid_ci": 443.4,
+        "pue_evap": 1.355,
+        "wue_evap_l_kwh": 0.847,
+        "eff_ci_evap": 601.8,
+        "pue_liq": 1.112,
+        "eff_ci_liq": 493.2
+      },
+      {
+        "hour": 11,
+        "temp_c": 27.49,
+        "grid_ci": 440.0,
+        "pue_evap": 1.391,
+        "wue_evap_l_kwh": 0.954,
+        "eff_ci_evap": 613.1,
+        "pue_liq": 1.124,
+        "eff_ci_liq": 494.7
+      },
+      {
+        "hour": 12,
+        "temp_c": 29.11,
+        "grid_ci": 440.0,
+        "pue_evap": 1.423,
+        "wue_evap_l_kwh": 1.047,
+        "eff_ci_evap": 627.3,
+        "pue_liq": 1.136,
+        "eff_ci_liq": 500.1
+      },
+      {
+        "hour": 13,
+        "temp_c": 30.33,
+        "grid_ci": 434.2,
+        "pue_evap": 1.448,
+        "wue_evap_l_kwh": 1.122,
+        "eff_ci_evap": 629.8,
+        "pue_liq": 1.146,
+        "eff_ci_liq": 498.2
+      },
+      {
+        "hour": 14,
+        "temp_c": 31.12,
+        "grid_ci": 422.0,
+        "pue_evap": 1.465,
+        "wue_evap_l_kwh": 1.174,
+        "eff_ci_evap": 619.2,
+        "pue_liq": 1.155,
+        "eff_ci_liq": 487.9
+      },
+      {
+        "hour": 15,
+        "temp_c": 31.61,
+        "grid_ci": 415.6,
+        "pue_evap": 1.476,
+        "wue_evap_l_kwh": 1.207,
+        "eff_ci_evap": 614.2,
+        "pue_liq": 1.161,
+        "eff_ci_liq": 482.9
+      },
+      {
+        "hour": 16,
+        "temp_c": 31.41,
+        "grid_ci": 407.9,
+        "pue_evap": 1.471,
+        "wue_evap_l_kwh": 1.193,
+        "eff_ci_evap": 601.1,
+        "pue_liq": 1.159,
+        "eff_ci_liq": 473.0
+      },
+      {
+        "hour": 17,
+        "temp_c": 31.22,
+        "grid_ci": 402.8,
+        "pue_evap": 1.467,
+        "wue_evap_l_kwh": 1.18,
+        "eff_ci_evap": 591.6,
+        "pue_liq": 1.156,
+        "eff_ci_liq": 466.0
+      },
+      {
+        "hour": 18,
+        "temp_c": 30.69,
+        "grid_ci": 403.1,
+        "pue_evap": 1.456,
+        "wue_evap_l_kwh": 1.147,
+        "eff_ci_evap": 587.1,
+        "pue_liq": 1.151,
+        "eff_ci_liq": 464.0
+      },
+      {
+        "hour": 19,
+        "temp_c": 29.76,
+        "grid_ci": 397.5,
+        "pue_evap": 1.437,
+        "wue_evap_l_kwh": 1.09,
+        "eff_ci_evap": 571.2,
+        "pue_liq": 1.143,
+        "eff_ci_liq": 454.1
+      },
+      {
+        "hour": 20,
+        "temp_c": 28.21,
+        "grid_ci": 390.0,
+        "pue_evap": 1.406,
+        "wue_evap_l_kwh": 0.998,
+        "eff_ci_evap": 548.6,
+        "pue_liq": 1.13,
+        "eff_ci_liq": 440.8
+      },
+      {
+        "hour": 21,
+        "temp_c": 26.56,
+        "grid_ci": 392.3,
+        "pue_evap": 1.376,
+        "wue_evap_l_kwh": 0.906,
+        "eff_ci_evap": 539.9,
+        "pue_liq": 1.118,
+        "eff_ci_liq": 438.8
+      },
+      {
+        "hour": 22,
+        "temp_c": 25.05,
+        "grid_ci": 404.0,
+        "pue_evap": 1.349,
+        "wue_evap_l_kwh": 0.827,
+        "eff_ci_evap": 545.4,
+        "pue_liq": 1.11,
+        "eff_ci_liq": 448.5
+      },
+      {
+        "hour": 23,
+        "temp_c": 23.74,
+        "grid_ci": 417.1,
+        "pue_evap": 1.328,
+        "wue_evap_l_kwh": 0.762,
+        "eff_ci_evap": 554.0,
+        "pue_liq": 1.103,
+        "eff_ci_liq": 460.1
+      }
+    ],
+    "izmir": [
+      {
+        "hour": 0,
+        "temp_c": 27.23,
+        "grid_ci": 433.1,
+        "pue_evap": 1.384,
+        "wue_evap_l_kwh": 0.93,
+        "eff_ci_evap": 599.6,
+        "pue_liq": 1.121,
+        "eff_ci_liq": 485.5
+      },
+      {
+        "hour": 1,
+        "temp_c": 26.46,
+        "grid_ci": 448.4,
+        "pue_evap": 1.37,
+        "wue_evap_l_kwh": 0.89,
+        "eff_ci_evap": 614.4,
+        "pue_liq": 1.117,
+        "eff_ci_liq": 500.7
+      },
+      {
+        "hour": 2,
+        "temp_c": 25.77,
+        "grid_ci": 461.1,
+        "pue_evap": 1.357,
+        "wue_evap_l_kwh": 0.854,
+        "eff_ci_evap": 626.1,
+        "pue_liq": 1.113,
+        "eff_ci_liq": 513.2
+      },
+      {
+        "hour": 3,
+        "temp_c": 25.1,
+        "grid_ci": 468.4,
+        "pue_evap": 1.346,
+        "wue_evap_l_kwh": 0.821,
+        "eff_ci_evap": 630.5,
+        "pue_liq": 1.109,
+        "eff_ci_liq": 519.5
+      },
+      {
+        "hour": 4,
+        "temp_c": 24.73,
+        "grid_ci": 473.0,
+        "pue_evap": 1.339,
+        "wue_evap_l_kwh": 0.803,
+        "eff_ci_evap": 633.6,
+        "pue_liq": 1.107,
+        "eff_ci_liq": 523.7
+      },
+      {
+        "hour": 5,
+        "temp_c": 24.19,
+        "grid_ci": 479.2,
+        "pue_evap": 1.33,
+        "wue_evap_l_kwh": 0.778,
+        "eff_ci_evap": 637.6,
+        "pue_liq": 1.104,
+        "eff_ci_liq": 529.2
+      },
+      {
+        "hour": 6,
+        "temp_c": 23.74,
+        "grid_ci": 478.6,
+        "pue_evap": 1.323,
+        "wue_evap_l_kwh": 0.757,
+        "eff_ci_evap": 633.5,
+        "pue_liq": 1.102,
+        "eff_ci_liq": 527.5
+      },
+      {
+        "hour": 7,
+        "temp_c": 24.36,
+        "grid_ci": 466.3,
+        "pue_evap": 1.333,
+        "wue_evap_l_kwh": 0.786,
+        "eff_ci_evap": 621.9,
+        "pue_liq": 1.105,
+        "eff_ci_liq": 515.4
+      },
+      {
+        "hour": 8,
+        "temp_c": 25.96,
+        "grid_ci": 448.3,
+        "pue_evap": 1.36,
+        "wue_evap_l_kwh": 0.864,
+        "eff_ci_evap": 610.4,
+        "pue_liq": 1.114,
+        "eff_ci_liq": 499.5
+      },
+      {
+        "hour": 9,
+        "temp_c": 27.98,
+        "grid_ci": 444.5,
+        "pue_evap": 1.398,
+        "wue_evap_l_kwh": 0.971,
+        "eff_ci_evap": 621.9,
+        "pue_liq": 1.125,
+        "eff_ci_liq": 500.3
+      },
+      {
+        "hour": 10,
+        "temp_c": 30.09,
+        "grid_ci": 443.4,
+        "pue_evap": 1.439,
+        "wue_evap_l_kwh": 1.094,
+        "eff_ci_evap": 638.9,
+        "pue_liq": 1.14,
+        "eff_ci_liq": 505.7
+      },
+      {
+        "hour": 11,
+        "temp_c": 32.07,
+        "grid_ci": 440.0,
+        "pue_evap": 1.481,
+        "wue_evap_l_kwh": 1.221,
+        "eff_ci_evap": 652.2,
+        "pue_liq": 1.159,
+        "eff_ci_liq": 510.0
+      },
+      {
+        "hour": 12,
+        "temp_c": 33.78,
+        "grid_ci": 440.0,
+        "pue_evap": 1.519,
+        "wue_evap_l_kwh": 1.339,
+        "eff_ci_evap": 669.1,
+        "pue_liq": 1.181,
+        "eff_ci_liq": 519.9
+      },
+      {
+        "hour": 13,
+        "temp_c": 35.1,
+        "grid_ci": 434.2,
+        "pue_evap": 1.55,
+        "wue_evap_l_kwh": 1.436,
+        "eff_ci_evap": 673.4,
+        "pue_liq": 1.202,
+        "eff_ci_liq": 522.1
+      },
+      {
+        "hour": 14,
+        "temp_c": 35.93,
+        "grid_ci": 422.0,
+        "pue_evap": 1.569,
+        "wue_evap_l_kwh": 1.5,
+        "eff_ci_evap": 662.5,
+        "pue_liq": 1.216,
+        "eff_ci_liq": 513.2
+      },
+      {
+        "hour": 15,
+        "temp_c": 36.28,
+        "grid_ci": 415.6,
+        "pue_evap": 1.576,
+        "wue_evap_l_kwh": 1.529,
+        "eff_ci_evap": 655.4,
+        "pue_liq": 1.222,
+        "eff_ci_liq": 508.1
+      },
+      {
+        "hour": 16,
+        "temp_c": 36.01,
+        "grid_ci": 407.9,
+        "pue_evap": 1.57,
+        "wue_evap_l_kwh": 1.508,
+        "eff_ci_evap": 640.9,
+        "pue_liq": 1.218,
+        "eff_ci_liq": 496.9
+      },
+      {
+        "hour": 17,
+        "temp_c": 35.5,
+        "grid_ci": 402.8,
+        "pue_evap": 1.559,
+        "wue_evap_l_kwh": 1.469,
+        "eff_ci_evap": 628.0,
+        "pue_liq": 1.209,
+        "eff_ci_liq": 487.1
+      },
+      {
+        "hour": 18,
+        "temp_c": 34.51,
+        "grid_ci": 403.1,
+        "pue_evap": 1.537,
+        "wue_evap_l_kwh": 1.394,
+        "eff_ci_evap": 619.4,
+        "pue_liq": 1.193,
+        "eff_ci_liq": 480.8
+      },
+      {
+        "hour": 19,
+        "temp_c": 33.17,
+        "grid_ci": 397.5,
+        "pue_evap": 1.506,
+        "wue_evap_l_kwh": 1.298,
+        "eff_ci_evap": 598.5,
+        "pue_liq": 1.174,
+        "eff_ci_liq": 466.4
+      },
+      {
+        "hour": 20,
+        "temp_c": 31.5,
+        "grid_ci": 390.0,
+        "pue_evap": 1.469,
+        "wue_evap_l_kwh": 1.184,
+        "eff_ci_evap": 572.9,
+        "pue_liq": 1.153,
+        "eff_ci_liq": 449.7
+      },
+      {
+        "hour": 21,
+        "temp_c": 30.07,
+        "grid_ci": 392.3,
+        "pue_evap": 1.439,
+        "wue_evap_l_kwh": 1.093,
+        "eff_ci_evap": 564.4,
+        "pue_liq": 1.14,
+        "eff_ci_liq": 447.1
+      },
+      {
+        "hour": 22,
+        "temp_c": 29.02,
+        "grid_ci": 404.0,
+        "pue_evap": 1.418,
+        "wue_evap_l_kwh": 1.03,
+        "eff_ci_evap": 572.8,
+        "pue_liq": 1.132,
+        "eff_ci_liq": 457.3
+      },
+      {
+        "hour": 23,
+        "temp_c": 28.13,
+        "grid_ci": 417.1,
+        "pue_evap": 1.401,
+        "wue_evap_l_kwh": 0.979,
+        "eff_ci_evap": 584.2,
+        "pue_liq": 1.126,
+        "eff_ci_liq": 469.6
+      }
+    ],
+    "konya": [
+      {
+        "hour": 0,
+        "temp_c": 22.81,
+        "grid_ci": 433.1,
+        "pue_evap": 1.312,
+        "wue_evap_l_kwh": 0.717,
+        "eff_ci_evap": 568.3,
+        "pue_liq": 1.098,
+        "eff_ci_liq": 475.7
+      },
+      {
+        "hour": 1,
+        "temp_c": 21.87,
+        "grid_ci": 448.4,
+        "pue_evap": 1.298,
+        "wue_evap_l_kwh": 0.674,
+        "eff_ci_evap": 582.0,
+        "pue_liq": 1.093,
+        "eff_ci_liq": 490.2
+      },
+      {
+        "hour": 2,
+        "temp_c": 21.15,
+        "grid_ci": 461.1,
+        "pue_evap": 1.288,
+        "wue_evap_l_kwh": 0.641,
+        "eff_ci_evap": 593.8,
+        "pue_liq": 1.09,
+        "eff_ci_liq": 502.6
+      },
+      {
+        "hour": 3,
+        "temp_c": 20.5,
+        "grid_ci": 468.4,
+        "pue_evap": 1.279,
+        "wue_evap_l_kwh": 0.612,
+        "eff_ci_evap": 599.0,
+        "pue_liq": 1.087,
+        "eff_ci_liq": 509.2
+      },
+      {
+        "hour": 4,
+        "temp_c": 19.61,
+        "grid_ci": 473.0,
+        "pue_evap": 1.267,
+        "wue_evap_l_kwh": 0.573,
+        "eff_ci_evap": 599.4,
+        "pue_liq": 1.083,
+        "eff_ci_liq": 512.4
+      },
+      {
+        "hour": 5,
+        "temp_c": 19.01,
+        "grid_ci": 479.2,
+        "pue_evap": 1.26,
+        "wue_evap_l_kwh": 0.547,
+        "eff_ci_evap": 603.8,
+        "pue_liq": 1.081,
+        "eff_ci_liq": 518.0
+      },
+      {
+        "hour": 6,
+        "temp_c": 18.53,
+        "grid_ci": 478.6,
+        "pue_evap": 1.253,
+        "wue_evap_l_kwh": 0.526,
+        "eff_ci_evap": 600.3,
+        "pue_liq": 1.079,
+        "eff_ci_liq": 516.3
+      },
+      {
+        "hour": 7,
+        "temp_c": 19.83,
+        "grid_ci": 466.3,
+        "pue_evap": 1.269,
+        "wue_evap_l_kwh": 0.583,
+        "eff_ci_evap": 592.0,
+        "pue_liq": 1.083,
+        "eff_ci_liq": 505.2
+      },
+      {
+        "hour": 8,
+        "temp_c": 22.58,
+        "grid_ci": 448.3,
+        "pue_evap": 1.307,
+        "wue_evap_l_kwh": 0.706,
+        "eff_ci_evap": 586.8,
+        "pue_liq": 1.096,
+        "eff_ci_liq": 491.7
+      },
+      {
+        "hour": 9,
+        "temp_c": 24.44,
+        "grid_ci": 444.5,
+        "pue_evap": 1.338,
+        "wue_evap_l_kwh": 0.795,
+        "eff_ci_evap": 595.4,
+        "pue_liq": 1.106,
+        "eff_ci_liq": 491.8
+      },
+      {
+        "hour": 10,
+        "temp_c": 26.09,
+        "grid_ci": 443.4,
+        "pue_evap": 1.366,
+        "wue_evap_l_kwh": 0.879,
+        "eff_ci_evap": 606.7,
+        "pue_liq": 1.115,
+        "eff_ci_liq": 494.8
+      },
+      {
+        "hour": 11,
+        "temp_c": 27.69,
+        "grid_ci": 440.0,
+        "pue_evap": 1.395,
+        "wue_evap_l_kwh": 0.965,
+        "eff_ci_evap": 614.7,
+        "pue_liq": 1.125,
+        "eff_ci_liq": 495.2
+      },
+      {
+        "hour": 12,
+        "temp_c": 29.16,
+        "grid_ci": 440.0,
+        "pue_evap": 1.424,
+        "wue_evap_l_kwh": 1.05,
+        "eff_ci_evap": 627.5,
+        "pue_liq": 1.136,
+        "eff_ci_liq": 500.3
+      },
+      {
+        "hour": 13,
+        "temp_c": 30.36,
+        "grid_ci": 434.2,
+        "pue_evap": 1.448,
+        "wue_evap_l_kwh": 1.123,
+        "eff_ci_evap": 629.8,
+        "pue_liq": 1.147,
+        "eff_ci_liq": 498.4
+      },
+      {
+        "hour": 14,
+        "temp_c": 31.2,
+        "grid_ci": 422.0,
+        "pue_evap": 1.466,
+        "wue_evap_l_kwh": 1.178,
+        "eff_ci_evap": 619.7,
+        "pue_liq": 1.156,
+        "eff_ci_liq": 488.1
+      },
+      {
+        "hour": 15,
+        "temp_c": 31.66,
+        "grid_ci": 415.6,
+        "pue_evap": 1.476,
+        "wue_evap_l_kwh": 1.209,
+        "eff_ci_evap": 614.6,
+        "pue_liq": 1.161,
+        "eff_ci_liq": 483.1
+      },
+      {
+        "hour": 16,
+        "temp_c": 31.21,
+        "grid_ci": 407.9,
+        "pue_evap": 1.467,
+        "wue_evap_l_kwh": 1.179,
+        "eff_ci_evap": 599.3,
+        "pue_liq": 1.156,
+        "eff_ci_liq": 472.2
+      },
+      {
+        "hour": 17,
+        "temp_c": 30.97,
+        "grid_ci": 402.8,
+        "pue_evap": 1.462,
+        "wue_evap_l_kwh": 1.165,
+        "eff_ci_evap": 589.6,
+        "pue_liq": 1.154,
+        "eff_ci_liq": 465.3
+      },
+      {
+        "hour": 18,
+        "temp_c": 30.38,
+        "grid_ci": 403.1,
+        "pue_evap": 1.449,
+        "wue_evap_l_kwh": 1.126,
+        "eff_ci_evap": 584.3,
+        "pue_liq": 1.148,
+        "eff_ci_liq": 462.8
+      },
+      {
+        "hour": 19,
+        "temp_c": 29.38,
+        "grid_ci": 397.5,
+        "pue_evap": 1.429,
+        "wue_evap_l_kwh": 1.065,
+        "eff_ci_evap": 568.0,
+        "pue_liq": 1.139,
+        "eff_ci_liq": 452.9
+      },
+      {
+        "hour": 20,
+        "temp_c": 27.87,
+        "grid_ci": 390.0,
+        "pue_evap": 1.399,
+        "wue_evap_l_kwh": 0.975,
+        "eff_ci_evap": 545.6,
+        "pue_liq": 1.127,
+        "eff_ci_liq": 439.5
+      },
+      {
+        "hour": 21,
+        "temp_c": 26.38,
+        "grid_ci": 392.3,
+        "pue_evap": 1.371,
+        "wue_evap_l_kwh": 0.893,
+        "eff_ci_evap": 538.0,
+        "pue_liq": 1.117,
+        "eff_ci_liq": 438.2
+      },
+      {
+        "hour": 22,
+        "temp_c": 25.19,
+        "grid_ci": 404.0,
+        "pue_evap": 1.35,
+        "wue_evap_l_kwh": 0.831,
+        "eff_ci_evap": 545.4,
+        "pue_liq": 1.11,
+        "eff_ci_liq": 448.6
+      },
+      {
+        "hour": 23,
+        "temp_c": 23.99,
+        "grid_ci": 417.1,
+        "pue_evap": 1.33,
+        "wue_evap_l_kwh": 0.772,
+        "eff_ci_evap": 554.7,
+        "pue_liq": 1.104,
+        "eff_ci_liq": 460.4
+      }
+    ]
+  },
   "cities": {
     "ankara": {
       "label": "Ankara (İç Anadolu)",
