@@ -108,6 +108,13 @@ def test_api_carbon_cost_optimize_and_export():
     assert "#SBATCH --begin=" in ebody["slurm"]["script"]
     assert "kind: CronJob" in ebody["kubernetes"]["yaml"]
 
+    cert = client.post("/schedule/certificate", json=exp_payload)
+    assert cert.status_code == 200
+    cbody = cert.json()
+    assert cbody["certificate_id"].startswith("TR-SCI-")
+    assert cbody["iso_21031_sci_breakdown"]["embodied_hardware_M_kgco2"] > 0
+    assert cbody["verified_impact"]["conformal_zero_regret_guarantee_pct"] >= 95.0
+
 
 def test_api_advanced_metrics_and_artifacts():
     resp = client.get("/metrics/advanced")
@@ -120,6 +127,9 @@ def test_api_advanced_metrics_and_artifacts():
         "turkiye_impact_roi",
         "thermal_water_nexus",
         "conformal_risk",
+        "gpu_power_cap_ttk",
+        "iso_sci_embodied",
+        "bess_cfe_247",
     }
     # Sanity checks on key findings
     assert 150.0 < body["marginal_emissions"]["overall"]["mef_net_load_gco2_kwh"] < 550.0
@@ -135,7 +145,14 @@ def test_api_advanced_metrics_and_artifacts():
     assert pr_all["cqr_gated_zero_regret"]["zero_regret_rate_pct"] > pr_all["point_p50"]["zero_regret_rate_pct"]
     assert body["conformal_risk"]["aci_online_24h"]["empirical_coverage_pct"] >= 86.0
 
-    # Verify all 6 advanced figures exist
+    # GPU Power Cap + TEİAŞ TTK, ISO/IEC 21031 SCI, and 24/7 CFE BESS checks
+    assert body["gpu_power_cap_ttk"]["pod_a_realtime_inference_4mw_it"]["adaptive_cap_co2_savings_pct"] > 8.0
+    assert body["gpu_power_cap_ttk"]["teias_ttk_demand_response_10mw_dc"]["total_ttk_economic_value_million_try_yr"] > 3.0
+    assert body["iso_sci_embodied"]["optimal_deadline_dedicated_idle_hours"] == 24
+    assert body["bess_cfe_247"]["software_vs_battery_capex_headline"]["bess_size_reduction_pct"] > 30.0
+    assert body["bess_cfe_247"]["national_1gw_hit30_impact"]["turkiye_2030_1gw_full_stack_annual"]["capacity_mw"] == 1000
+
+    # Verify all 9 advanced figures exist
     fig_dir = ROOT / "reports" / "figures"
     for fname in [
         "adv_01_marginal_vs_average_ci.png",
@@ -144,6 +161,9 @@ def test_api_advanced_metrics_and_artifacts():
         "adv_04_turkiye_dc_impact_roi.png",
         "adv_05_thermal_water_nexus.png",
         "adv_06_conformal_zero_regret.png",
+        "adv_07_gpu_powercap_ttk.png",
+        "adv_08_iso_sci_embodied.png",
+        "adv_09_bess_247_cfe.png",
     ]:
         assert (fig_dir / fname).exists(), f"Missing figure {fname}"
 

@@ -1,0 +1,215 @@
+{
+  "evaluation_year": 2025,
+  "facility_setup": {
+    "it_mw": 10.0,
+    "facility_mw": 12.5,
+    "dedicated_solar_ppa_mwp": 45.0,
+    "dedicated_wind_ppa_mw": 15.0,
+    "annual_ppa_generation_match_pct": 69.3,
+    "bess_capex_usd_per_kwh": 260.0,
+    "annual_yekg_paper_claim_pct": 100.0,
+    "true_grid_only_hourly_cfe_pct": 38.41
+  },
+  "bess_sweep_rigid_load": [
+    {
+      "bess_mwh": 0.0,
+      "bess_capex_million_usd": 0.0,
+      "bess_capex_million_try": 0.0,
+      "hourly_247_cfe_pct": 62.89,
+      "hours_above_90pct_cfe": 2941,
+      "bess_discharged_mwh_yr": 0.0,
+      "solar_curtailed_mwh_yr": 0.0
+    },
+    {
+      "bess_mwh": 10.0,
+      "bess_capex_million_usd": 2.6,
+      "bess_capex_million_try": 102.7,
+      "hourly_247_cfe_pct": 64.42,
+      "hours_above_90pct_cfe": 3236,
+      "bess_discharged_mwh_yr": 2873.1,
+      "solar_curtailed_mwh_yr": 26662.5
+    },
+    {
+      "bess_mwh": 20.0,
+      "bess_capex_million_usd": 5.2,
+      "bess_capex_million_try": 205.4,
+      "hourly_247_cfe_pct": 65.82,
+      "hours_above_90pct_cfe": 3556,
+      "bess_discharged_mwh_yr": 5535.0,
+      "solar_curtailed_mwh_yr": 23641.9
+    },
+    {
+      "bess_mwh": 30.0,
+      "bess_capex_million_usd": 7.8,
+      "bess_capex_million_try": 308.1,
+      "hourly_247_cfe_pct": 67.08,
+      "hours_above_90pct_cfe": 3746,
+      "bess_discharged_mwh_yr": 7956.4,
+      "solar_curtailed_mwh_yr": 20894.5
+    },
+    {
+      "bess_mwh": 40.0,
+      "bess_capex_million_usd": 10.4,
+      "bess_capex_million_try": 410.8,
+      "hourly_247_cfe_pct": 68.26,
+      "hours_above_90pct_cfe": 3942,
+      "bess_discharged_mwh_yr": 10172.3,
+      "solar_curtailed_mwh_yr": 18380.7
+    },
+    {
+      "bess_mwh": 60.0,
+      "bess_capex_million_usd": 15.6,
+      "bess_capex_million_try": 616.2,
+      "hourly_247_cfe_pct": 70.33,
+      "hours_above_90pct_cfe": 4262,
+      "bess_discharged_mwh_yr": 14031.7,
+      "solar_curtailed_mwh_yr": 14003.5
+    },
+    {
+      "bess_mwh": 80.0,
+      "bess_capex_million_usd": 20.8,
+      "bess_capex_million_try": 821.6,
+      "hourly_247_cfe_pct": 72.2,
+      "hours_above_90pct_cfe": 4552,
+      "bess_discharged_mwh_yr": 17414.1,
+      "solar_curtailed_mwh_yr": 10168.5
+    },
+    {
+      "bess_mwh": 100.0,
+      "bess_capex_million_usd": 26.0,
+      "bess_capex_million_try": 1027.0,
+      "hourly_247_cfe_pct": 73.84,
+      "hours_above_90pct_cfe": 4780,
+      "bess_discharged_mwh_yr": 20297.3,
+      "solar_curtailed_mwh_yr": 6900.5
+    },
+    {
+      "bess_mwh": 120.0,
+      "bess_capex_million_usd": 31.2,
+      "bess_capex_million_try": 1232.4,
+      "hourly_247_cfe_pct": 75.15,
+      "hours_above_90pct_cfe": 4965,
+      "bess_discharged_mwh_yr": 22542.4,
+      "solar_curtailed_mwh_yr": 4357.9
+    }
+  ],
+  "bess_sweep_flexible_ai_load": [
+    {
+      "bess_mwh": 0.0,
+      "bess_capex_million_usd": 0.0,
+      "bess_capex_million_try": 0.0,
+      "hourly_247_cfe_pct": 70.33,
+      "hours_above_90pct_cfe": 2731,
+      "bess_discharged_mwh_yr": 0.0,
+      "solar_curtailed_mwh_yr": 0.0
+    },
+    {
+      "bess_mwh": 10.0,
+      "bess_capex_million_usd": 2.6,
+      "bess_capex_million_try": 102.7,
+      "hourly_247_cfe_pct": 71.48,
+      "hours_above_90pct_cfe": 3031,
+      "bess_discharged_mwh_yr": 2206.7,
+      "solar_curtailed_mwh_yr": 14258.0
+    },
+    {
+      "bess_mwh": 20.0,
+      "bess_capex_million_usd": 5.2,
+      "bess_capex_million_try": 205.4,
+      "hourly_247_cfe_pct": 72.45,
+      "hours_above_90pct_cfe": 3306,
+      "bess_discharged_mwh_yr": 4104.5,
+      "solar_curtailed_mwh_yr": 12105.7
+    },
+    {
+      "bess_mwh": 30.0,
+      "bess_capex_million_usd": 7.8,
+      "bess_capex_million_try": 308.1,
+      "hourly_247_cfe_pct": 73.35,
+      "hours_above_90pct_cfe": 3518,
+      "bess_discharged_mwh_yr": 5819.5,
+      "solar_curtailed_mwh_yr": 10161.1
+    },
+    {
+      "bess_mwh": 40.0,
+      "bess_capex_million_usd": 10.4,
+      "bess_capex_million_try": 410.8,
+      "hourly_247_cfe_pct": 74.18,
+      "hours_above_90pct_cfe": 3698,
+      "bess_discharged_mwh_yr": 7384.0,
+      "solar_curtailed_mwh_yr": 8387.5
+    },
+    {
+      "bess_mwh": 60.0,
+      "bess_capex_million_usd": 15.6,
+      "bess_capex_million_try": 616.2,
+      "hourly_247_cfe_pct": 75.63,
+      "hours_above_90pct_cfe": 4004,
+      "bess_discharged_mwh_yr": 9987.7,
+      "solar_curtailed_mwh_yr": 5437.2
+    },
+    {
+      "bess_mwh": 80.0,
+      "bess_capex_million_usd": 20.8,
+      "bess_capex_million_try": 821.6,
+      "hourly_247_cfe_pct": 76.77,
+      "hours_above_90pct_cfe": 4235,
+      "bess_discharged_mwh_yr": 11962.5,
+      "solar_curtailed_mwh_yr": 3201.6
+    },
+    {
+      "bess_mwh": 100.0,
+      "bess_capex_million_usd": 26.0,
+      "bess_capex_million_try": 1027.0,
+      "hourly_247_cfe_pct": 77.48,
+      "hours_above_90pct_cfe": 4381,
+      "bess_discharged_mwh_yr": 13177.6,
+      "solar_curtailed_mwh_yr": 1829.5
+    },
+    {
+      "bess_mwh": 120.0,
+      "bess_capex_million_usd": 31.2,
+      "bess_capex_million_try": 1232.4,
+      "hourly_247_cfe_pct": 77.77,
+      "hours_above_90pct_cfe": 4471,
+      "bess_discharged_mwh_yr": 13704.8,
+      "solar_curtailed_mwh_yr": 1238.8
+    }
+  ],
+  "software_vs_battery_capex_headline": {
+    "rigid_0mwh_cfe_pct": 62.89,
+    "flex_0mwh_cfe_pct": 70.33,
+    "software_alone_equivalent_bess_mwh": 60.0,
+    "software_alone_equivalent_capex_million_usd": 15.6,
+    "target_247_cfe_pct": 74.4,
+    "rigid_required_bess_mwh": 108.5,
+    "flex_required_bess_mwh": 43.0,
+    "bess_size_reduction_pct": 60.4,
+    "saved_bess_mwh": 65.5,
+    "saved_capex_million_usd": 17.03,
+    "saved_capex_million_try": 672.8
+  },
+  "national_1gw_hit30_impact": {
+    "policy_context": "Turkiye HIT-30 & 2026-2030 AI Action Plan (1 GW Target) + Climate Law No. 7552 / TR-ETS",
+    "single_10mw_full_stack_annual": {
+      "training_60pct_co2_tonnes": 1713.9,
+      "inference_40pct_powercap_co2_tonnes": 2144.7,
+      "ttk_peak_co2_tonnes": 103.9,
+      "total_co2_saved_tonnes_yr": 3962.5,
+      "total_financial_value_million_try_yr": 31.86,
+      "eu_cbam_tr_ets_value_eur_yr": 317000.0,
+      "total_economic_value_million_eur_yr": 1.08,
+      "water_saved_million_liters_yr": 37.56,
+      "bess_capex_avoided_million_usd": 17.03
+    },
+    "turkiye_2030_1gw_full_stack_annual": {
+      "capacity_mw": 1000,
+      "total_co2_saved_kt_yr": 396.2,
+      "total_financial_value_billion_try_yr": 3.19,
+      "total_economic_value_million_eur_yr": 108.5,
+      "water_saved_billion_liters_yr": 3.76,
+      "flex_down_grid_capacity_mw": 312.5,
+      "bess_capex_avoided_million_usd": 1703.4
+    }
+  }
+}

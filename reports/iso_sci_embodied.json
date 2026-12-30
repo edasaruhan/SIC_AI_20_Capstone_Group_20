@@ -1,0 +1,100 @@
+{
+  "standard": "ISO/IEC 21031:2024 Software Carbon Intensity (SCI)",
+  "equation": "SCI = ((E * I) + M) / R",
+  "hardware_assumptions": {
+    "rack_model": "1x NVIDIA GB200 NVL72 (120 kW IT, PUE 1.12)",
+    "rack_embodied_lca_kgco2": 48000,
+    "depreciation_years": 4,
+    "embodied_rate_kgco2_per_rack_hour": 1.368,
+    "functional_unit_R": "1x 8-hour LLM fine-tuning run (~100B tokens)"
+  },
+  "horizon_tradeoff": [
+    {
+      "deadline_hours": 8,
+      "label": "Immediate (0h)",
+      "mean_wait_hours": 0.0,
+      "mean_span_hours": 9.0,
+      "operational_kgco2": 479.64,
+      "embodied_shared_cluster_kgco2": 11.08,
+      "embodied_dedicated_idle_kgco2": 12.31,
+      "total_sci_shared_kgco2": 490.72,
+      "total_sci_dedicated_kgco2": 491.95,
+      "net_sci_savings_shared_pct": 0.0,
+      "net_sci_savings_dedicated_pct": 0.0,
+      "embodied_share_of_total_shared_pct": 2.26
+    },
+    {
+      "deadline_hours": 12,
+      "label": "12h Deadline",
+      "mean_wait_hours": 1.37,
+      "mean_span_hours": 12.46,
+      "operational_kgco2": 462.92,
+      "embodied_shared_cluster_kgco2": 11.55,
+      "embodied_dedicated_idle_kgco2": 17.05,
+      "total_sci_shared_kgco2": 474.48,
+      "total_sci_dedicated_kgco2": 479.97,
+      "net_sci_savings_shared_pct": 3.31,
+      "net_sci_savings_dedicated_pct": 2.44,
+      "embodied_share_of_total_shared_pct": 2.43
+    },
+    {
+      "deadline_hours": 24,
+      "label": "24h Deadline",
+      "mean_wait_hours": 7.66,
+      "mean_span_hours": 19.82,
+      "operational_kgco2": 438.39,
+      "embodied_shared_cluster_kgco2": 12.56,
+      "embodied_dedicated_idle_kgco2": 27.11,
+      "total_sci_shared_kgco2": 450.95,
+      "total_sci_dedicated_kgco2": 465.5,
+      "net_sci_savings_shared_pct": 8.1,
+      "net_sci_savings_dedicated_pct": 5.38,
+      "embodied_share_of_total_shared_pct": 2.79
+    },
+    {
+      "deadline_hours": 36,
+      "label": "36h Deadline",
+      "mean_wait_hours": 10.6,
+      "mean_span_hours": 28.77,
+      "operational_kgco2": 430.9,
+      "embodied_shared_cluster_kgco2": 13.79,
+      "embodied_dedicated_idle_kgco2": 39.36,
+      "total_sci_shared_kgco2": 444.68,
+      "total_sci_dedicated_kgco2": 470.25,
+      "net_sci_savings_shared_pct": 9.38,
+      "net_sci_savings_dedicated_pct": 4.41,
+      "embodied_share_of_total_shared_pct": 3.1
+    },
+    {
+      "deadline_hours": 48,
+      "label": "48h Deadline",
+      "mean_wait_hours": 13.66,
+      "mean_span_hours": 37.13,
+      "operational_kgco2": 424.35,
+      "embodied_shared_cluster_kgco2": 14.93,
+      "embodied_dedicated_idle_kgco2": 50.8,
+      "total_sci_shared_kgco2": 439.28,
+      "total_sci_dedicated_kgco2": 475.15,
+      "net_sci_savings_shared_pct": 10.48,
+      "net_sci_savings_dedicated_pct": 3.41,
+      "embodied_share_of_total_shared_pct": 3.4
+    },
+    {
+      "deadline_hours": 72,
+      "label": "72h Deadline",
+      "mean_wait_hours": 21.92,
+      "mean_span_hours": 53.04,
+      "operational_kgco2": 416.07,
+      "embodied_shared_cluster_kgco2": 17.11,
+      "embodied_dedicated_idle_kgco2": 72.56,
+      "total_sci_shared_kgco2": 433.18,
+      "total_sci_dedicated_kgco2": 488.63,
+      "net_sci_savings_shared_pct": 11.73,
+      "net_sci_savings_dedicated_pct": 0.67,
+      "embodied_share_of_total_shared_pct": 3.95
+    }
+  ],
+  "optimal_deadline_shared_cluster_hours": 72,
+  "optimal_deadline_dedicated_idle_hours": 24,
+  "key_finding": "On a dedicated unshared cluster where waiting GPUs sit idle, net ISO/IEC 21031 SCI peaks at 24h (-5.38%) before idle embodied carbon erodes operational gains at 72h (-0.67%). With multi-tenant cluster backfill, 48h-72h achieves -11.73% net SCI."
+}

@@ -18,6 +18,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from src.analysis.iso_sci_embodied import generate_green_ai_certificate
 from src.analysis.thermal_water_nexus import compute_pue, compute_wue_liters_per_kwh
 from src.api.inference import get_engine
 from src.scheduler.exporters import generate_k8s_cronjob_yaml, generate_slurm_script
@@ -343,6 +344,28 @@ def export_schedule_manifests(req: ScheduleExportRequest) -> dict:
     }
 
 
+@app.post("/schedule/certificate")
+def emit_green_ai_certificate(req: ScheduleExportRequest) -> dict:
+    """Emit an auditable ISO/IEC 21031:2024 + Turkiye Climate Law No. 7552 / TR-ETS certificate."""
+    opt = optimize_schedule(req)
+    return generate_green_ai_certificate(
+        job_name=req.job_name,
+        origin_time=opt["origin_time"],
+        active_timestamps=opt["schedule"]["active_timestamps"],
+        power_kw=req.power_kw,
+        duration_hours=req.duration_hours,
+        energy_kwh=opt["schedule"]["energy_kwh"],
+        immediate_kgco2=opt["emissions_predicted"]["immediate_kgco2"],
+        scheduled_kgco2=opt["emissions_predicted"]["scheduled_kgco2"],
+        immediate_try=opt["cost_estimated"]["immediate_try"],
+        scheduled_try=opt["cost_estimated"]["scheduled_try"],
+        pue_used=opt["thermal_context"]["pue_liquid_dry_cooler"],
+        water_eliminated_liters=opt["thermal_context"]["water_eliminated_liters"],
+        carbon_weight=req.carbon_weight,
+        zero_regret_guarantee_pct=opt["conformal_safety"]["zero_regret_guarantee_pct"],
+    )
+
+
 @app.get("/metrics/summary")
 def get_metrics_summary() -> dict:
     """Return verified M1–M4 project reports for dashboards and audits."""
@@ -374,6 +397,9 @@ def get_advanced_metrics() -> dict:
         "turkiye_impact_roi": "turkiye_impact_roi.json",
         "thermal_water_nexus": "thermal_water_nexus.json",
         "conformal_risk": "conformal_risk_scheduling.json",
+        "gpu_power_cap_ttk": "gpu_power_cap_ttk.json",
+        "iso_sci_embodied": "iso_sci_embodied.json",
+        "bess_cfe_247": "bess_cfe_247.json",
     }
     payload = {}
     for key, fname in files.items():

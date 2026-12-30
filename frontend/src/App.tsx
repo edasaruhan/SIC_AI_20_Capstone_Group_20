@@ -29,6 +29,7 @@ import {
 import {
   exportScheduleManifests,
   fetchAdvancedMetrics,
+  fetchGreenCertificate,
   fetchHealth,
   fetchMetricsSummary,
   optimizeSchedule,
@@ -165,11 +166,12 @@ export default function App() {
   const [activeHour, setActiveHour] = React.useState<number>(0);
   const [isPlaying, setIsPlaying] = React.useState<boolean>(false);
   const [selectedRackId, setSelectedRackId] = React.useState<string>("B-01");
-  const [exportTab, setExportTab] = React.useState<"slurm" | "k8s">("slurm");
+  const [exportTab, setExportTab] = React.useState<"slurm" | "k8s" | "cert">("slurm");
 
   // API state
   const [data, setData] = React.useState<ScheduleResponse | null>(null);
   const [manifests, setManifests] = React.useState<ExportManifestResponse | null>(null);
+  const [certificate, setCertificate] = React.useState<Record<string, any> | null>(null);
   const [metrics, setMetrics] = React.useState<Record<string, any> | null>(null);
   const [advanced, setAdvanced] = React.useState<Record<string, any> | null>(null);
   const [loading, setLoading] = React.useState<boolean>(true);
@@ -244,21 +246,22 @@ export default function App() {
       origin_index: mode === "replay" ? originIndex : null,
     };
 
+    const expPayload = {
+      ...payload,
+      job_name: powerKw >= 100 ? "ankara-nvl72-llm-train" : "ankara-8xgpu-finetune",
+      command: "torchrun --nproc_per_node=8 train.py --bf16",
+      gpus: powerKw >= 100 ? 72 : 8,
+    };
+
     Promise.all([
       optimizeSchedule(payload, controller.signal),
-      exportScheduleManifests(
-        {
-          ...payload,
-          job_name: powerKw >= 100 ? "ankara-nvl72-llm-train" : "ankara-8xgpu-finetune",
-          command: "torchrun --nproc_per_node=8 train.py --bf16",
-          gpus: powerKw >= 100 ? 72 : 8,
-        },
-        controller.signal
-      ),
+      exportScheduleManifests(expPayload, controller.signal),
+      fetchGreenCertificate(expPayload, controller.signal),
     ])
-      .then(([optRes, expRes]) => {
+      .then(([optRes, expRes, certRes]) => {
         setData(optRes);
         setManifests(expRes);
+        setCertificate(certRes);
         setActiveHour((prev) =>
           prev === 0 && optRes.schedule.active_hours.length > 0 ? optRes.schedule.active_hours[0] : prev
         );
@@ -845,20 +848,41 @@ export default function App() {
             >
               K8s CronJob
             </button>
-          </div>
-
-          {manifests && (
             <button
               type="button"
-              onClick={() =>
-                copyManifest(
-                  exportTab === "slurm" ? manifests.slurm.cli_command : manifests.kubernetes.yaml,
-                  exportTab === "slurm" ? "Slurm komutu" : "Kubernetes YAML"
-                )
-              }
+              onClick={() => setExportTab("cert")}
+              className={cn(
+                "px-2 py-0.5 rounded font-mono-num cursor-pointer",
+                exportTab === "cert" ? "bg-[var(--surface)] text-[var(--ink)] font-semibold" : "text-[var(--muted)]"
+              )}
+            >
+              ISO 21031
+            </button>
+          </div>
+
+          {(manifests || certificate) && (
+            <button
+              type="button"
+              onClick={() => {
+                if (exportTab === "cert" && certificate) {
+                  const blob = new Blob([JSON.stringify(certificate, null, 2)], { type: "application/json" });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement("a");
+                  a.href = url;
+                  a.download = `${certificate.certificate_id ?? "green-ai-certificate"}.json`;
+                  a.click();
+                  URL.revokeObjectURL(url);
+                  toast.success(`ISO/IEC 21031 sertifikası indirildi (${certificate.certificate_id})`);
+                } else if (manifests) {
+                  copyManifest(
+                    exportTab === "slurm" ? manifests.slurm.cli_command : manifests.kubernetes.yaml,
+                    exportTab === "slurm" ? "Slurm komutu" : "Kubernetes YAML"
+                  );
+                }
+              }}
               className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium hover:bg-[var(--surface-subtle)] cursor-pointer"
             >
-              <Copy className="h-3 w-3" /> Kopyala
+              <Copy className="h-3 w-3" /> {exportTab === "cert" ? "JSON İndir" : "Kopyala"}
             </button>
           )}
         </div>
@@ -867,7 +891,11 @@ export default function App() {
             ? "Plan hesaplanıyor..."
             : exportTab === "slurm"
               ? manifests?.slurm.script ?? "—"
-              : manifests?.kubernetes.yaml ?? "—"}
+              : exportTab === "k8s"
+                ? manifests?.kubernetes.yaml ?? "—"
+                : certificate
+                  ? JSON.stringify(certificate, null, 2)
+                  : "—"}
         </pre>
       </div>
     </div>

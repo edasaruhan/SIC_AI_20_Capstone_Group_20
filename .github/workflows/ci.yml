@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Frontend Typecheck & Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  python-tests:
+    name: Core Python & Scheduler Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pandas scipy matplotlib pytest
+      - name: Run pure-logic & report integrity tests
+        run: |
+          python -c "
+          import json
+          from pathlib import Path
+          from src.scheduler.policies import JobSpec, schedule_pause_resume, schedule_flexible_start
+          from src.scheduler.multi_objective import schedule_carbon_cost
+          from src.scheduler.exporters import generate_slurm_script, generate_k8s_cronjob_yaml
+          from src.analysis.thermal_water_nexus import compute_pue, compute_wue_liters_per_kwh
+          from src.analysis.conformal_risk_scheduling import calibrate_split_cqr
+          from src.analysis.iso_sci_embodied import generate_green_ai_certificate
+          import numpy as np
+
+          ci = np.array([480.0]*6 + [550.0]*6 + [280.0]*6 + [450.0]*6)
+          ptf = np.array([1500.0]*6 + [3200.0]*6 + [2600.0]*6 + [2900.0]*6)
+          r = schedule_carbon_cost(ci, ptf, JobSpec(4, 24, 10.0), carbon_weight=0.7)
+          assert r.deadline_met and r.co2_savings_pct > 0
+          assert compute_wue_liters_per_kwh(35.0, 'liquid_dry_cooler') == 0.0
+          cert = generate_green_ai_certificate(
+              job_name='ci-check', origin_time='2025-11-15T00:00:00+03:00',
+              active_timestamps=['2025-11-15T13:00:00+03:00'], power_kw=120.0,
+              duration_hours=6, energy_kwh=720.0, immediate_kgco2=340.0,
+              scheduled_kgco2=295.0, immediate_try=2100.0, scheduled_try=1800.0,
+              pue_used=1.10, water_eliminated_liters=450.0, carbon_weight=0.7
+          )
+          assert cert['certificate_id'].startswith('TR-SCI-')
+          for name in [
+              'validation_metrics.json', 'multi_objective_pareto.json',
+              'thermal_water_nexus.json', 'conformal_risk_scheduling.json',
+              'gpu_power_cap_ttk.json', 'iso_sci_embodied.json', 'bess_cfe_247.json'
+          ]:
+              assert (Path('reports') / name).exists(), f'Missing {name}'
+          print('All core logic & artifact integrity checks passed!')
+          "

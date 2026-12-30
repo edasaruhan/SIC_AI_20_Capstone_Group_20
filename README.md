@@ -43,7 +43,9 @@ This project solves all three together using real Turkish grid, market, and weat
 | **Marginal Emissions (MEF)** | Hawkes/Callaway net-load regression across 15 fuel types | Net-load MEF is **268.9 gCO₂eq/kWh** (`R² = 0.682`): Dammed Hydro (`47.3%`) and Natural Gas (`37.2%`) absorb hourly shifts while Coal (`9.0%`) runs mostly as baseload |
 | **Thermal & Water Nexus** | Facility `PUE(T) × CI(t)` across Ankara, İzmir, and Konya | In Ankara summer, thermal-aware scheduling lifts true facility CO₂ cuts (`7.88% → 9.68%`) and cuts evaporative water by **15.5%** vs. grid-only; closed-loop NVL72 liquid cooling saves **37.56M L/yr** (15 Olympic pools) on a 10 MW site |
 | **Zero-Regret Reliability** | Split CQR + Online ACI across `1,308` unseen 48h test jobs | Online ACI keeps **88.9%** coverage across seasonal drift (vs. `83.4%` static); CQR-Gated scheduling achieves **97.02% zero-regret rate** and cuts worst-case `P99` tail loss on volatile windows from `-1.36%` to **`-0.30%`** |
-| **10 MW Turkiye DC ROI** | Realistic `60%` flexible / `40%` fixed inference portfolio (`α = 0.70`) | Saves **1,714 tCO₂/yr**, **11.80M TL/yr** in electricity bills, and **€137k/yr** in EU CBAM carbon value |
+| **GPU Power Cap & TEİAŞ TTK** | Zeus/Perseus DVFS on 40% live inference (Pod A) + 3.13 MW `<60s` grid flex | Optimizes 100% of facility: cuts live inference CO₂ by **11.1%** & PTF bill by **11.2%** (`+1.8%` avg latency); TEİAŞ TTK adds **+7.26M TL/yr** (`€175k/yr`) |
+| **ISO/IEC 21031 Scope 3 SCI** | Operational + GPU manufacturing embodied carbon (`M`) over `0h–72h` | Dedicated idle GPUs hit optimal net SCI at **24h** (`-5.38%`) before idle Scope 3 erodes gains at `72h` (`-0.67%`); multi-tenant backfill achieves **`-11.73%`** net SCI + live `POST /schedule/certificate` export |
+| **24/7 CFE BESS & 1 GW HIT-30** | Hourly 24/7 CFE vs. annual YEK-G + LFP battery sizing & 2030 `1 GW` target | Flexible AI load cuts LFP battery size by **60.4%** (**`$17.03M` / `673M TL`** CAPEX saved per 10 MW site); 1 GW national fleet saves **396 ktCO₂/yr**, **3.19 Bn TL/yr** (`€108.5M/yr`), **312 MW** grid reserve, and **3.76 Bn L/yr** water |
 
 ![Evidence Dashboard — Thermal-Water Nexus, Conformal Prediction Cone, and Pareto Frontier](docs/media/evidence_dashboard.png)
 
@@ -105,9 +107,11 @@ docker compose up --build                   # Full containerized stack
 
 ---
 
-## Reports & Documentation (`docs/`)
+## Reports, Presentation & Documentation (`docs/`)
 
+- [`docs/presentation/sunum.html`](docs/presentation/sunum.html) — 9-slide Swiss-editorial interactive jury presentation (16:9 widescreen, keyboard nav `←/→`, embedded 720p 3D Studio video, `P` for PDF)
+- [`docs/presentation/Turkiye_AI_Karbon_Sunum.pptx`](docs/presentation/Turkiye_AI_Karbon_Sunum.pptx) — Native editable PowerPoint version of the 9-slide presentation
 - [`docs/Idea_Proposal.docx`](docs/Idea_Proposal.docx) — Problem statement, motivation, and scope
 - [`docs/Concept_Note_and_Implementation_Plan.docx`](docs/Concept_Note_and_Implementation_Plan.docx) — System architecture, data sources, and milestones (M1–M5)
 - [`docs/Data_Preparation_Feature_Engineering_and_Model_Exploration.docx`](docs/Data_Preparation_Feature_Engineering_and_Model_Exploration.docx) — Data validation, EDA, feature engineering, ML/DL experiments, and scheduling results
-- [`docs/Model_Refinement_and_Test_Submission.docx`](docs/Model_Refinement_and_Test_Submission.docx) — 4-season CV, Hybrid Ensemble, Carbon–PTF Pareto, MEF, ROI, and deployment summary
+- [`docs/Model_Refinement_and_Test_Submission.docx`](docs/Model_Refinement_and_Test_Submission.docx) — Model refinement, 4-season CV, Hybrid Ensemble, Carbon–PTF Pareto, Thermal/Conformal/Power-Cap/ISO-21031/BESS validations, and deployment summary

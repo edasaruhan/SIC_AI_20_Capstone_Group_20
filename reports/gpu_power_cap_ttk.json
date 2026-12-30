@@ -1,0 +1,73 @@
+{
+  "evaluation_year": 2025,
+  "n_hours": 8760,
+  "power_cap_profiles": [
+    {
+      "tdp_pct": 100,
+      "power_mult": 1.0,
+      "throughput_mult": 1.0,
+      "energy_per_work": 1.0,
+      "label": "Full TDP (100%)"
+    },
+    {
+      "tdp_pct": 85,
+      "power_mult": 0.85,
+      "throughput_mult": 0.982,
+      "energy_per_work": 0.866,
+      "label": "Eco Cap (85% TDP)"
+    },
+    {
+      "tdp_pct": 75,
+      "power_mult": 0.75,
+      "throughput_mult": 0.955,
+      "energy_per_work": 0.785,
+      "label": "Green Cap (75% TDP)"
+    },
+    {
+      "tdp_pct": 65,
+      "power_mult": 0.65,
+      "throughput_mult": 0.895,
+      "energy_per_work": 0.726,
+      "label": "Grid-Flex Cap (65% TDP)"
+    }
+  ],
+  "pod_a_realtime_inference_4mw_it": {
+    "share_of_dc_pct": 40,
+    "baseline_energy_mwh_yr": 43800.0,
+    "baseline_co2_tonnes_yr": 19304.6,
+    "baseline_cost_million_try_yr": 114.75,
+    "adaptive_cap_energy_savings_pct": 10.07,
+    "adaptive_cap_co2_savings_pct": 11.11,
+    "adaptive_cap_cost_savings_pct": 11.15,
+    "saved_co2_tonnes_yr": 2144.7,
+    "saved_bill_million_try_yr": 12.8,
+    "mean_latency_overhead_pct": 1.81,
+    "max_peak_latency_overhead_pct": 4.7,
+    "static_85tdp_co2_savings_pct": 13.4,
+    "static_85tdp_cost_savings_pct": 13.4
+  },
+  "continuous_zero_pause_training": {
+    "energy_per_work_reduction_pct": 10.39,
+    "co2_per_work_reduction_pct": 11.86,
+    "cost_per_work_reduction_pct": 11.81,
+    "mean_throughput_retained_pct": 97.65,
+    "zero_checkpoints_required": true
+  },
+  "teias_ttk_demand_response_10mw_dc": {
+    "facility_peak_mw": 12.5,
+    "flex_down_mw": 3.125,
+    "flex_down_pct": 25.0,
+    "response_time_seconds": "<60s (NVML GPU Power Cap + Checkpoint)",
+    "benchmark_reference": "EPRI DCFlex / Emerald AI (Phoenix 25%, London 40%)",
+    "annual_stress_hours": 150,
+    "mean_top150_ptf_try_mwh": 3400.0,
+    "mean_top150_ci_gco2_kwh": 441.3,
+    "curtailed_peak_mwh_yr": 468.8,
+    "avoided_peak_energy_million_try_yr": 1.24,
+    "ttk_capacity_revenue_million_try_yr": 5.62,
+    "ttk_activation_bonus_million_try_yr": 0.4,
+    "total_ttk_economic_value_million_try_yr": 7.26,
+    "total_ttk_economic_value_eur_yr": 175047.0,
+    "peak_co2_avoided_tonnes_yr": 103.9
+  }
+}

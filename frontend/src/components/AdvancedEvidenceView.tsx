@@ -10,7 +10,7 @@ interface AdvancedEvidenceViewProps {
   powerKw: number;
 }
 
-type ChapterId = "all" | "thermal" | "conformal" | "pareto" | "grid";
+type ChapterId = "all" | "thermal" | "conformal" | "pareto" | "grid" | "frontier";
 type CityKey = "ankara" | "izmir" | "konya";
 
 const CHAPTERS: { id: ChapterId; num?: string; label: string }[] = [
@@ -19,6 +19,7 @@ const CHAPTERS: { id: ChapterId; num?: string; label: string }[] = [
   { id: "conformal", num: "02", label: "Güvenilirlik (Conformal)" },
   { id: "pareto", num: "03", label: "Karbon & PTF Dengesi" },
   { id: "grid", num: "04", label: "Model & Şebeke" },
+  { id: "frontier", num: "05", label: "Güç Tavanı, BESS & ISO SCI" },
 ];
 
 export function AdvancedEvidenceView({
@@ -43,6 +44,9 @@ export function AdvancedEvidenceView({
   const roi = advanced?.turkiye_impact_roi;
   const thermal = advanced?.thermal_water_nexus;
   const conformal = advanced?.conformal_risk;
+  const gpuTtk = advanced?.gpu_power_cap_ttk;
+  const isoSci = advanced?.iso_sci_embodied;
+  const bessCfe = advanced?.bess_cfe_247;
 
   const p48: any[] = pareto?.pareto_simulation?.by_deadline?.["48h"]?.pause_resume ?? [];
   const dc10 = roi?.single_10mw_ai_datacenter;
@@ -1181,6 +1185,126 @@ export function AdvancedEvidenceView({
                   })}
                 </div>
               </div>
+            </div>
+          </section>
+        )}
+
+        {/* ===================================================================
+            CHAPTER 05 — GPU POWER CAPPING + TEİAŞ TTK, ISO 21031 & 24/7 BESS
+           =================================================================== */}
+        {show("frontier") && (gpuTtk || isoSci || bessCfe) && (
+          <section aria-labelledby="ch-frontier" className="scroll-mt-28 pt-10 border-t border-[var(--border)] space-y-10">
+            <div className="max-w-3xl pb-5 border-b border-[var(--border)]">
+              <p className="font-mono-num text-[11px] tracking-[0.1em] uppercase text-[var(--muted)]">
+                05 — ŞEBEKE ESNEKLİĞİ, GÖMÜLÜ KARBON &amp; 2030 1 GW HİT-30 ÖLÇEĞİ
+              </p>
+              <h2 id="ch-frontier" className="mt-1.5 font-display text-xl sm:text-2xl font-semibold tracking-tight leading-snug">
+                Yazılım destekli esneklik batarya yatırımını{" "}
+                <span className="text-[var(--accent)]">
+                  %{bessCfe?.software_vs_battery_capex_headline?.bess_size_reduction_pct ?? "60.4"}
+                </span>{" "}
+                küçültüyor ve canlı inference&apos;ı da optimize ediyor
+              </h2>
+              <p className="mt-1.5 text-sm text-[var(--muted)] leading-relaxed">
+                GPU güç tavanı (Zeus/Perseus) ile tesisin daha önce dokunulmayan %40 canlı inference katmanı devreye alınıyor; TEİAŞ Talep Tarafı Katılımı (TTK) ek gelir üretiyor; ISO/IEC 21031 gömülü karbon kırılma noktası ve 24/7 saatlik CFE batarya ekonomisi Türkiye&apos;nin 2030 1 GW resmi hedefine ölçekleniyor.
+              </p>
+            </div>
+
+            {/* 3-Column Cardless Hairline Synthesis */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+              {/* Column A: GPU Power Capping + TEİAŞ TTK */}
+              {gpuTtk && (
+                <div className="space-y-4">
+                  <h3 className="text-xs font-medium text-[var(--muted)] uppercase tracking-wider">
+                    GPU Güç Tavanı (Pod A) &amp; TEİAŞ TTK
+                  </h3>
+                  <div className="border-l-2 border-[var(--accent)] pl-4 space-y-3 font-mono-num">
+                    <div>
+                      <div className="text-[11px] font-sans text-[var(--muted)]">Pod A Canlı Inference (%40 sabit yük)</div>
+                      <div className="text-lg font-semibold text-[var(--accent)]">
+                        −%{gpuTtk.pod_a_realtime_inference_4mw_it.adaptive_cap_co2_savings_pct} CO₂ · −%{gpuTtk.pod_a_realtime_inference_4mw_it.adaptive_cap_cost_savings_pct} PTF
+                      </div>
+                      <div className="text-[11px] font-sans text-[var(--muted)]">
+                        Ort. gecikme sadece +%{gpuTtk.pod_a_realtime_inference_4mw_it.mean_latency_overhead_pct} · {gpuTtk.pod_a_realtime_inference_4mw_it.saved_bill_million_try_yr} Mn TL/yıl
+                      </div>
+                    </div>
+                    <div className="pt-2 border-t border-[var(--border)]">
+                      <div className="text-[11px] font-sans text-[var(--muted)]">TEİAŞ TTK Esneklik Geliri (3.13 MW · &lt;60sn)</div>
+                      <div className="text-lg font-semibold text-[var(--solar)]">
+                        +{gpuTtk.teias_ttk_demand_response_10mw_dc.total_ttk_economic_value_million_try_yr} Mn TL/yıl
+                      </div>
+                      <div className="text-[11px] font-sans text-[var(--muted)]">
+                        €{Math.round(gpuTtk.teias_ttk_demand_response_10mw_dc.total_ttk_economic_value_eur_yr).toLocaleString("tr-TR")}/yıl · En pik 150 saatte %25 yük düşüşü
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Column B: ISO/IEC 21031 Embodied Carbon Trade-Off */}
+              {isoSci && (
+                <div className="space-y-4">
+                  <h3 className="text-xs font-medium text-[var(--muted)] uppercase tracking-wider">
+                    ISO/IEC 21031 · Gömülü Karbon (Scope 3)
+                  </h3>
+                  <table className="w-full text-xs border-collapse font-mono-num">
+                    <thead>
+                      <tr className="border-b border-[var(--border)] text-[var(--muted)] font-sans text-[11px]">
+                        <th className="text-left py-1.5 font-medium">Ufuk</th>
+                        <th className="text-right py-1.5 font-medium">Paylaşımlı Küme</th>
+                        <th className="text-right py-1.5 font-medium">Boş Bekleyen GPU</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border)]/70">
+                      {(isoSci.horizon_tradeoff ?? [])
+                        .filter((r: any) => [12, 24, 48, 72].includes(r.deadline_hours))
+                        .map((r: any) => (
+                          <tr key={r.deadline_hours} className={cn(r.deadline_hours === 24 && "font-semibold")}>
+                            <td className="py-1.5 text-[var(--ink)]">{r.deadline_hours}s</td>
+                            <td className="py-1.5 text-right text-[var(--accent)]">−%{r.net_sci_savings_shared_pct.toFixed(2)}</td>
+                            <td className={cn("py-1.5 text-right", r.deadline_hours === 24 ? "text-[var(--ink)]" : "text-[var(--warn)]")}>
+                              −%{r.net_sci_savings_dedicated_pct.toFixed(2)}
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                  <p className="text-[11px] text-[var(--muted)] leading-relaxed">
+                    Özel (paylaşımsız) kümede 24s sonrası boşta bekleyen GPU&apos;ların üretim karbonu (M) operasyonel kazancı eritir; çok kiracılı backfill ile 48–72s&apos;de −%11.7 net SCI sağlanır.
+                  </p>
+                </div>
+              )}
+
+              {/* Column C: 24/7 CFE vs LFP Battery CAPEX + Official 1 GW HIT-30 */}
+              {bessCfe && (
+                <div className="space-y-4">
+                  <h3 className="text-xs font-medium text-[var(--muted)] uppercase tracking-wider">
+                    24/7 CFE Batarya CAPEX &amp; 2030 1 GW Hedefi
+                  </h3>
+                  <div className="border-l-2 border-[var(--wind)] pl-4 space-y-3 font-mono-num">
+                    <div>
+                      <div className="text-[11px] font-sans text-[var(--muted)]">
+                        %{bessCfe.software_vs_battery_capex_headline.target_247_cfe_pct} Saatlik 24/7 CFE İçin LFP Batarya
+                      </div>
+                      <div className="text-lg font-semibold text-[var(--wind)]">
+                        {bessCfe.software_vs_battery_capex_headline.rigid_required_bess_mwh} → {bessCfe.software_vs_battery_capex_headline.flex_required_bess_mwh} MWh
+                      </div>
+                      <div className="text-[11px] font-sans text-[var(--muted)]">
+                        Tek 10 MW tesiste <strong className="text-[var(--ink)]">${bessCfe.software_vs_battery_capex_headline.saved_capex_million_usd}M ({Math.round(bessCfe.software_vs_battery_capex_headline.saved_capex_million_try)} Mn TL)</strong> CAPEX tasarrufu
+                      </div>
+                    </div>
+                    <div className="pt-2 border-t border-[var(--border)]">
+                      <div className="text-[11px] font-sans text-[var(--muted)]">Resmi 2030 HIT-30 · 1 GW (1.000 MW) Ölçeği</div>
+                      <div className="text-base font-semibold text-[var(--ink)]">
+                        {bessCfe.national_1gw_hit30_impact.turkiye_2030_1gw_full_stack_annual.total_co2_saved_kt_yr} bin ton CO₂ · {bessCfe.national_1gw_hit30_impact.turkiye_2030_1gw_full_stack_annual.total_financial_value_billion_try_yr} Milyar TL/yıl
+                      </div>
+                      <div className="text-[11px] font-sans text-[var(--muted)]">
+                        €{bessCfe.national_1gw_hit30_impact.turkiye_2030_1gw_full_stack_annual.total_economic_value_million_eur_yr}M/yıl · {bessCfe.national_1gw_hit30_impact.turkiye_2030_1gw_full_stack_annual.flex_down_grid_capacity_mw} MW şebeke rezervi · {bessCfe.national_1gw_hit30_impact.turkiye_2030_1gw_full_stack_annual.water_saved_billion_liters_yr} Milyar L su
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </section>
         )}

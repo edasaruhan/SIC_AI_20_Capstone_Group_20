@@ -164,6 +164,23 @@ export async function exportScheduleManifests(
   return res.json();
 }
 
+export async function fetchGreenCertificate(
+  req: ScheduleExportRequest,
+  signal?: AbortSignal
+): Promise<Record<string, any>> {
+  const res = await fetch(`${API_BASE}/schedule/certificate`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(req),
+    signal,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: `HTTP ${res.status}` }));
+    throw new Error(err.detail ?? "Yeşil AI sertifikası oluşturulamadı");
+  }
+  return res.json();
+}
+
 export async function fetchMetricsSummary(): Promise<Record<string, any>> {
   const res = await fetch(`${API_BASE}/metrics/summary`);
   if (!res.ok) throw new Error(`Metrikler yüklenemedi (${res.status})`);

@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türkiye AI Veri Merkezleri — Karbon &amp; Maliyet Optimizasyonu (Sunum)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f4f0;
+      --charcoal: #111418;
+      --ink: #14171a;
+      --ink-inv: #f2f4f7;
+      --muted: #5a6169;
+      --muted-inv: #9aa4b2;
+      --rule: #d5d5ce;
+      --rule-inv: #2a303a;
+      --green: #047857;
+      --green-inv: #34d399;
+      --red: #b91c1c;
+      --red-inv: #f87171;
+      --blue: #0369a1;
+      --blue-inv: #38bdf8;
+      --amber: #b45309;
+      --amber-inv: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0b0d10;
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .deck {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 5.0% 6.2% 6.8% 6.2%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .slide.dark {
+      background: var(--charcoal);
+      color: var(--ink-inv);
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .display {
+      font-family: "Space Grotesk", "Inter", sans-serif;
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(10px, 0.95vw, 13px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .dark .eyebrow { color: var(--muted-inv); }
+
+    .headline {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(24px, 2.75vw, 42px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-top: 0.45rem;
+      max-width: 92%;
+    }
+
+    .cover-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 3.85vw, 58px);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .sub {
+      font-size: clamp(13px, 1.15vw, 17px);
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 78%;
+    }
+    .dark .sub { color: var(--muted-inv); }
+
+    .rule-top { border-top: 1px solid var(--rule); padding-top: 1.1rem; }
+    .dark .rule-top { border-top-color: var(--rule-inv); }
+    .rule-bottom { border-bottom: 1px solid var(--rule); padding-bottom: 1rem; }
+    .dark .rule-bottom { border-bottom-color: var(--rule-inv); }
+
+    .accent-green { color: var(--green); }
+    .dark .accent-green { color: var(--green-inv); }
+    .accent-red { color: var(--red); }
+    .dark .accent-red { color: var(--red-inv); }
+    .accent-blue { color: var(--blue); }
+    .dark .accent-blue { color: var(--blue-inv); }
+    .accent-amber { color: var(--amber); }
+    .dark .accent-amber { color: var(--amber-inv); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4%; align-items: center; }
+    .grid-65-35 { display: grid; grid-template-columns: 1.75fr 1fr; gap: 3.2%; align-items: center; }
+    .grid-35-65 { display: grid; grid-template-columns: 0.92fr 1.65fr; gap: 3.4%; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); }
+
+    .divide-x > * + * {
+      border-left: 1px solid var(--rule);
+      padding-left: 1.6rem;
+    }
+    .dark .divide-x > * + * { border-left-color: var(--rule-inv); }
+    .divide-x > *:not(:last-child) { padding-right: 1.4rem; }
+
+    .big-num {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: clamp(36px, 4.4vw, 68px);
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+    }
+
+    .med-num {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: clamp(22px, 2.3vw, 36px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-label {
+      font-size: clamp(12px, 1.05vw, 15px);
+      font-weight: 600;
+      margin-top: 0.55rem;
+    }
+
+    .stat-note {
+      font-size: clamp(11px, 0.92vw, 13.5px);
+      line-height: 1.45;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+    .dark .stat-note { color: var(--muted-inv); }
+
+    .media-frame {
+      width: 100%;
+      border: 1px solid var(--rule);
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dark .media-frame {
+      border-color: var(--rule-inv);
+      background: #171b22;
+    }
+    .media-frame img, .media-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: clamp(12px, 1.02vw, 15px);
+    }
+    .ledger-row:first-child { border-top: 1px solid var(--rule); }
+    .ledger-k { color: var(--muted); }
+    .ledger-v { font-family: "JetBrains Mono", monospace; font-weight: 600; }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(10px, 0.82vw, 12px);
+      color: var(--muted);
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--rule);
+    }
+    .dark .slide-foot {
+      color: var(--muted-inv);
+      border-top-color: var(--rule-inv);
+    }
+
+    /* Subtle Bottom Progress & Keyboard Nav Controls */
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(128, 128, 128, 0.16);
+      z-index: 30;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .nav-controls {
+      position: absolute;
+      right: 1.6%;
+      bottom: 1.1%;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.42;
+      transition: opacity 0.2s;
+    }
+    .nav-controls:hover { opacity: 1; }
+    .nav-btn {
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      background: rgba(20, 23, 26, 0.72);
+      color: #f4f4f0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: #047857; border-color: #047857; }
+
+    @media print {
+      html, body { overflow: visible; background: white; }
+      .stage { display: block; width: auto; height: auto; }
+      .deck { width: 100%; height: auto; box-shadow: none; overflow: visible; }
+      .slide {
+        position: relative;
+        opacity: 1 !important;
+        pointer-events: auto;
+        transform: none !important;
+        width: 100vw;
+        height: 56.25vw;
+        page-break-after: always;
+        break-after: page;
+      }
+      .nav-controls, .progress-track { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <main class="deck" id="deck">
+
+      <!-- ===============================================================
+           SLIDE 01 — COVER (DARK ARCHITECTURAL BOOKEND)
+           =============================================================== -->
+      <section class="slide dark active" data-title="Kapak">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="eyebrow">SAMSUNG INNOVATION CAMPUS · AI CAPSTONE 2026</span>
+          <span class="eyebrow">TÜRKİYE ŞEBEKESİ (TR) · UN SDG 6 · 7 · 9 · 13</span>
+        </div>
+
+        <div class="grid-35-65" style="flex:1; padding: 2.2% 0;">
+          <div>
+            <p class="eyebrow accent-green" style="margin-bottom:0.9rem;">00 — PROJE ÖZETİ</p>
+            <h1 class="cover-title">
+              Türkiye AI Veri Merkezleri İçin Karbon &amp; Maliyet Optimizasyonu
+            </h1>
+            <p class="sub" style="margin-top:1.3rem; max-width:96%;">
+              72 saatlik olasılıksal şebeke karbon tahmini, EPİAŞ PTF maliyet dengesi, soğutma suyu fiziği ve canlı 3D veri merkezi dijital ikizi.
+            </p>
+            <div class="rule-top" style="margin-top:1.8rem; display:flex; gap:2.2rem;">
+              <div>
+                <div class="mono" style="font-size:clamp(14px,1.25vw,18px); font-weight:600;">Irmak Yılmaz</div>
+                <div class="stat-note">Bireysel Capstone Projesi</div>
+              </div>
+              <div>
+                <div class="mono" style="font-size:clamp(14px,1.25vw,18px); font-weight:600;">26.304 Saat</div>
+                <div class="stat-note">2023–2025 Gerçek EPİAŞ + Open-Meteo</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="media-frame" style="height: 100%; max-height: 62vh; background:#d8ddd6;">
+            <img src="../media/hero_3d_studio.png" alt="3D Ankara AI Veri Merkezi Stüdyosu" />
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>ANKARA AI DC // TR GRID</span>
+          <span>01 / 09</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 02 — THE 3 HIDDEN TRAPS (GIANT SWISS TYPOGRAPHY)
+           =============================================================== -->
+      <section class="slide" data-title="Üç Gizli Tuzak">
+        <div class="rule-bottom">
+          <p class="eyebrow">01 — PROBLEMİN GERÇEK FİZİĞİ</p>
+          <h2 class="headline">
+            AI iş yükünü tek bir metriğe göre zamanlamak <span class="accent-red">üç gizli tuzak</span> üretir
+          </h2>
+          <p class="sub" style="margin-top:0.5rem;">
+            Türkiye elektrik şebekesinde karbon yoğunluğu gün içinde 200+ gCO₂eq/kWh oynar. Ancak körlemesine tek değişken optimize etmek maliyeti, suyu veya emisyonu bozar.
+          </p>
+        </div>
+
+        <div class="grid-3 divide-x" style="flex:1; align-items:center; padding: 2% 0;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.8rem;">TUZAK A · SADECE KARBON (<span style="text-transform:none">α</span> = 1.0)</div>
+            <div class="big-num accent-red">+10,5%</div>
+            <div class="stat-label">Elektrik Faturası Artışı</div>
+            <p class="stat-note">
+              Temiz akşam/öğle saatlerine yığılan eğitim işleri EPİAŞ PTF piyasa fiyat pikine yakalanır; tesis faturası büyür.
+            </p>
+          </div>
+
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.8rem;">TUZAK B · SADECE ŞEBEKE (YAZ)</div>
+            <div class="big-num accent-amber">+19,0%</div>
+            <div class="stat-label">Soğutma Suyu Tüketimi Artışı</div>
+            <p class="stat-note">
+              Yazın güneş piki uğruna işi Ankara'nın 34–38°C öğle sıcağına atmak soğutma PUE'sini ve buharlaşmalı suyu patlatır.
+            </p>
+          </div>
+
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.8rem;">TUZAK C · SADECE MALİYET (<span style="text-transform:none">α</span> = 0.0)</div>
+            <div class="big-num accent-red">+2,2%</div>
+            <div class="stat-label">Karbon Salımı Artışı</div>
+            <p class="stat-note">
+              En ucuz gece saatleri kömür baz yükünün ağır bastığı saatlerdir; fatura düşerken karbon ayak izi yükselir.
+            </p>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>2025 GERÇEK EPİAŞ + OPEN-METEO SİMÜLASYONU · 8.760 SAAT</span>
+          <span>02 / 09</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 03 — DATA VERIFICATION & 4-SEASON FORECASTING
+           =============================================================== -->
+      <section class="slide" data-title="Veri & Tahmin">
+        <div class="rule-bottom">
+          <p class="eyebrow">02 — VERİ DOĞRULAMA &amp; 72 SAATLİK TAHMİN MOTORU</p>
+          <h2 class="headline">
+            4 mevsimin tamamında <span class="accent-green">%4,00 ortalama hata</span> — sıfır veri sızıntısı
+          </h2>
+        </div>
+
+        <div class="grid-35-65" style="flex:1; padding: 1.5% 0;">
+          <div>
+            <div class="ledger-row">
+              <span class="ledger-k">Electricity Maps TR Farkı</span>
+              <span class="ledger-v accent-green">+0,35% (r = 0,9987)</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">4 Mevsim Walk-Forward (24s)</span>
+              <span class="ledger-v">%4,00 MAPE</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">Naive Üzeri İyileştirme</span>
+              <span class="ledger-v accent-green">+%25 – +%48 RMSE</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">Gerçekçi Hava Tahmini (72s)</span>
+              <span class="ledger-v">Hibrit Ensemble #1</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">Marjinal Emisyon (MEF)</span>
+              <span class="ledger-v accent-blue">268,9 g (R² = 0,682)</span>
+            </div>
+            <p class="stat-note" style="margin-top:0.9rem;">
+              LightGBM + XGBoost + PyTorch CNN-LSTM + TFT; 5 Türkiye bölgesinin (Konya, İzmir, Balıkesir, Çanakkale, Ankara) gerçek tarihsel hava tahminleriyle test edildi.
+            </p>
+          </div>
+
+          <div class="media-frame" style="max-height: 58vh;">
+            <img src="../../reports/figures/adv_02_seasonal_cv_and_slices.png" alt="4 Mevsim Walk-Forward CV ve Zor Gün Dilimleri" />
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>M1–M3 DOĞRULANDI · HAWKES/CALLAWAY MEF: HİDRO %47,3 · GAZ %37,2 · KÖMÜR %9,0</span>
+          <span>03 / 09</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 04 — LIVE 3D DIGITAL TWIN DEMO (EMBEDDED HD VIDEO)
+           =============================================================== -->
+      <section class="slide" data-title="3D Dijital İkiz">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end;" class="rule-bottom">
+          <div>
+            <p class="eyebrow">03 — CANLI ÜRÜN MİMARİSİ &amp; 3D VERİ MERKEZİ İKİZİ</p>
+            <h2 class="headline">Tahminden çalışan kümeye: 3D Stüdyo, Slurm, Kubernetes &amp; ISO 21031</h2>
+          </div>
+          <span class="eyebrow accent-green">CANLI SİMÜLATÖR KAYDI (720P)</span>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:0.85rem; padding:1.0% 0;">
+          <div class="media-frame" style="height: 46vh; background:#d8ddd6;">
+            <video src="../media/demo_3d_studio.mp4" autoplay loop muted playsinline controls></video>
+          </div>
+
+          <div class="grid-4 divide-x" style="padding-top:0.2rem;">
+            <div>
+              <div class="mono" style="font-size:12px; font-weight:700;">01 · GSF REST API</div>
+              <div class="stat-note">Canlı EPİAŞ + Open-Meteo 72s tahmin ve PTF akışı</div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:12px; font-weight:700;">02 · 3D NVL72 STÜDYO</div>
+              <div class="stat-note">TEİAŞ 34.5 kV trafo, 8 kabin, canlı PUE &amp; kuru soğutucu</div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:12px; font-weight:700;">03 · SLURM &amp; K8S</div>
+              <div class="stat-note">Tek tıkla hazır sbatch &amp; CronJob YAML üretimi</div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:12px; font-weight:700;">04 · ISO 21031 SERTİFİKA</div>
+              <div class="stat-note">7552 TR-ETS &amp; AB SKDM uyumlu denetim çıktısı</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>FASTAPI · REACT 19 · THREE.JS · 20/20 PYTEST · GITHUB ACTIONS CI</span>
+          <span>04 / 09</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 05 — CARBON + EPİAŞ PTF PARETO WIN-WIN
+           =============================================================== -->
+      <section class="slide" data-title="Karbon & PTF Pareto">
+        <div class="rule-bottom">
+          <p class="eyebrow">04 — BULGU #1 · ÇİFT AMAÇLI KARBON &amp; EPİAŞ PTF OPTİMİZASYONU</p>
+          <h2 class="headline">
+            α = 0,70 noktasında hem karbonu <span class="accent-green">%7,9</span> hem faturayı <span class="accent-green">%12,4</span> birlikte düşürüyoruz
+          </h2>
+        </div>
+
+        <div class="grid-65-35" style="flex:1; padding: 1.5% 0;">
+          <div class="media-frame" style="max-height: 58vh;">
+            <img src="../../reports/figures/adv_03_carbon_cost_pareto.png" alt="Karbon ve EPİAŞ PTF Pareto Eğrisi" />
+          </div>
+
+          <div style="border-left: 2px solid var(--green); padding-left: 1.6rem;">
+            <div class="eyebrow">10 MW ANKARA AI TESİSİ · α = 0,70</div>
+            <div class="med-num accent-green" style="margin-top:0.9rem;">−1.714 ton CO₂</div>
+            <div class="stat-note">Yıllık eğitim emisyonu azaltımı (78.729 ağaç)</div>
+
+            <div class="med-num accent-amber" style="margin-top:1.2rem;">−11,80 Mn TL</div>
+            <div class="stat-note">Yıllık EPİAŞ PTF toptan elektrik tasarrufu</div>
+
+            <div class="med-num" style="margin-top:1.2rem;">€137.130 / yıl</div>
+            <div class="stat-note">AB SKDM (CBAM) karbon değeri · %100 deadline uyumu</div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>PAUSE &amp; RESUME DİNAMİK PROGRAMLAMA · %2 CHECKPOINT MALİYETİ DAHİL</span>
+          <span>05 / 09</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 06 — SUMMER THERMAL & WATER PARADOX (SDG 6)
+           =============================================================== -->
+      <section class="slide" data-title="Yaz & Su Paradoksu">
+        <div class="rule-bottom">
+          <p class="eyebrow">05 — BULGU #2 · ISIL-FARKINDA SOĞUTMA &amp; SU NEXUS (CO₂ = IT × PUE(T) × CI)</p>
+          <h2 class="headline">
+            Isıl-farkında zamanlama yazın hem <span class="accent-green">daha çok CO₂</span> hem <span class="accent-blue">%15,5 su</span> kurtarır
+          </h2>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding: 1.2% 0;">
+          <div class="media-frame" style="max-height: 44vh;">
+            <img src="../../reports/figures/adv_05_thermal_water_nexus.png" alt="Ankara Yaz Öğle Karbon ve Su Paradoksu" />
+          </div>
+
+          <div class="grid-3 divide-x rule-top">
+            <div>
+              <div class="eyebrow">ANKARA (YAZ · HAZ–AĞU)</div>
+              <div class="med-num accent-green" style="margin-top:0.35rem;">−%7,9 → −%9,7 CO₂</div>
+              <div class="stat-note">Saf zamanlayıcı suyu +%19 artırırken ısıl zamanlama %15,5 su kurtarır.</div>
+            </div>
+            <div>
+              <div class="eyebrow">İZMİR &amp; KONYA DOĞRULAMASI</div>
+              <div class="med-num accent-blue" style="margin-top:0.35rem;">−%10,3 / −%9,8 CO₂</div>
+              <div class="stat-note">İzmir'de net su tasarrufuna (+%2,3) geçer; yaz işlerinin %99'u yeniden planlanır.</div>
+            </div>
+            <div>
+              <div class="eyebrow">NVL72 KAPALI DEVRE (10 MW)</div>
+              <div class="med-num" style="margin-top:0.35rem;">37,56 Mn L → 0 L</div>
+              <div class="stat-note">Yılda 15 olimpik yüzme havuzu su tasarrufu (Net-0 Su) · −8.682 tCO₂/yıl.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>GERÇEK 2025 ANKARA · İZMİR · KONYA OPEN-METEO SICAKLIK VERİSİ · SDG 6 TEMİZ SU</span>
+          <span>06 / 09</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 07 — CONFORMAL ONLINE ACI & ZERO-REGRET
+           =============================================================== -->
+      <section class="slide" data-title="Conformal Sıfır-Pişmanlık">
+        <div class="rule-bottom">
+          <p class="eyebrow">06 — BULGU #3 · BELİRSİZLİK ÖLÇÜMÜ &amp; ÜRETİM GÜVENİLİRLİĞİ</p>
+          <h2 class="headline">
+            Tahmin yanıldığında bile kararların <span class="accent-green">%97,02</span>&apos;si zarara sokmuyor
+          </h2>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding: 1.2% 0;">
+          <div class="media-frame" style="max-height: 44vh;">
+            <img src="../../reports/figures/adv_06_conformal_zero_regret.png" alt="Conformal Güven Konisi ve Sıfır-Pişmanlık Güvenilirliği" />
+          </div>
+
+          <div class="grid-3 divide-x rule-top">
+            <div>
+              <div class="eyebrow">MEVSİM KAYMASINA DİRENÇ</div>
+              <div class="med-num accent-blue" style="margin-top:0.35rem;">%83,4 → %88,9</div>
+              <div class="stat-note">Online ACI (Gibbs &amp; Candès), sonbahar/kış geçişinde %90 kapsamayı korur.</div>
+            </div>
+            <div>
+              <div class="eyebrow">SIFIR-PİŞMANLIK GARANTİSİ</div>
+              <div class="med-num accent-green" style="margin-top:0.35rem;">%97,02 Win Rate</div>
+              <div class="stat-note">1.308 görülmemiş 48s işte pişmanlık olayları %41,8 azalırken CO₂ kazancının %99'u korunur.</div>
+            </div>
+            <div>
+              <div class="eyebrow">EN OYNAK %20 PENCERE (P99)</div>
+              <div class="med-num" style="margin-top:0.35rem;">−%1,36 → −%0,30</div>
+              <div class="stat-note">En kötü durum kuyruk kaybında %78 düşüş; ciddi pişmanlık (&gt;%2) yarı yarıya iner.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>SIZINTISIZ 72S EMBARGO · HISTORICAL FORECAST · İŞ GÜNÜ %90,6 · 29 EKİM %97,9</span>
+          <span>07 / 09</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 08 — GPU POWER CAP, TEİAŞ TTK, ISO 21031 & BESS CAPEX
+           =============================================================== -->
+      <section class="slide" data-title="Güç Tavanı & Batarya CAPEX">
+        <div class="rule-bottom">
+          <p class="eyebrow">07 — BULGU #4 · %100 TESİS OPTİMİZASYONU, TEİAŞ TTK &amp; BATARYA EKONOMİSİ</p>
+          <h2 class="headline">
+            Yazılım, batarya yatırımını <span class="accent-green">%60,4 küçültür</span> ve canlı inference&apos;ı da optimize eder
+          </h2>
+        </div>
+
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding: 1.2% 0;">
+          <div class="grid-2" style="gap:2.4%;">
+            <div class="media-frame" style="max-height: 41vh;">
+              <img src="../../reports/figures/adv_09_bess_247_cfe.png" alt="24/7 CFE LFP Batarya CAPEX Tasarrufu" />
+            </div>
+            <div class="media-frame" style="max-height: 41vh;">
+              <img src="../../reports/figures/adv_08_iso_sci_embodied.png" alt="ISO/IEC 21031 Operasyonel vs Gömülü Karbon" />
+            </div>
+          </div>
+
+          <div class="grid-4 divide-x rule-top">
+            <div>
+              <div class="eyebrow">POD A CANLI INFERENCE (%40)</div>
+              <div class="med-num accent-green" style="margin-top:0.25rem;">−%11,1 CO₂</div>
+              <div class="stat-note">Zeus güç tavanıyla +1,8% gecikme · −12,8 Mn TL/yıl</div>
+            </div>
+            <div>
+              <div class="eyebrow">TEİAŞ TTK ESNEKLİK</div>
+              <div class="med-num accent-amber" style="margin-top:0.25rem;">+7,26 Mn TL</div>
+              <div class="stat-note">3,13 MW &lt;60sn düşüşle şebekeden yıllık ek gelir</div>
+            </div>
+            <div>
+              <div class="eyebrow">24/7 CFE LFP BATARYA</div>
+              <div class="med-num accent-blue" style="margin-top:0.25rem;">−$17,03M</div>
+              <div class="stat-note">108,5 → 43,0 MWh (−673 Mn TL CAPEX tasarrufu)</div>
+            </div>
+            <div>
+              <div class="eyebrow">ISO 21031 SCOPE 3 (M)</div>
+              <div class="med-num" style="margin-top:0.25rem;">24s vs. 48s</div>
+              <div class="stat-note">Boş bekleyen GPU 24s pik yapar; backfill −%11,7 net SCI</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>EPRI DCFLEX / ZEUS / ISO 21031:2024 · TEK 10 MW TESİSTE TOPLAM 31,86 MN TL/YIL DEĞER</span>
+          <span>08 / 09</span>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 09 — NATIONAL 1 GW HIT-30 IMPACT & CLOSING (DARK BOOKEND)
+           =============================================================== -->
+      <section class="slide dark" data-title="Türkiye 2030 1 GW Etkisi">
+        <div class="rule-bottom">
+          <p class="eyebrow accent-green">08 — ULUSAL ÖLÇEK · TÜRKİYE 2030 HİT-30 (1 GW) &amp; 7552 İKLİM KANUNU / TR-ETS</p>
+          <h2 class="cover-title" style="margin-top:0.55rem; font-size: clamp(28px, 3.3vw, 50px);">
+            Yapay zeka veri merkezlerini şebeke yükünden<br />
+            <span class="accent-green">esnek ve temiz güç varlığına</span> dönüştürüyoruz.
+          </h2>
+        </div>
+
+        <div class="grid-4 divide-x" style="flex:1; align-items:center; padding: 2% 0;">
+          <div>
+            <div class="eyebrow">YILLIK EMİSYON AZALTIMI</div>
+            <div class="big-num accent-green" style="margin-top:0.7rem;">396 kt</div>
+            <div class="stat-label">CO₂eq / Yıl</div>
+            <p class="stat-note">1 GW tam tesis optimizasyonu (%60 eğitim + %40 güç tavanı + TTK)</p>
+          </div>
+
+          <div>
+            <div class="eyebrow">TOPLAM EKONOMİK DEĞER</div>
+            <div class="big-num accent-amber" style="margin-top:0.7rem;">3,19 Mr</div>
+            <div class="stat-label">TL / Yıl (€108,5M)</div>
+            <p class="stat-note">EPİAŞ PTF fatura tasarrufu + TEİAŞ TTK + AB SKDM / TR-ETS</p>
+          </div>
+
+          <div>
+            <div class="eyebrow">ANLIK ŞEBEKE REZERVİ</div>
+            <div class="big-num accent-blue" style="margin-top:0.7rem;">312 MW</div>
+            <div class="stat-label">&lt;60sn Esnek Düşüş</div>
+            <p class="stat-note">Bir doğalgaz santrali kadar hızlı TEİAŞ pik yönetimi kapasitesi</p>
+          </div>
+
+          <div>
+            <div class="eyebrow">KURTARILAN SU (SDG 6)</div>
+            <div class="big-num" style="margin-top:0.7rem;">3,76 Mr</div>
+            <div class="stat-label">Litre / Yıl</div>
+            <p class="stat-note">1.500 olimpik yüzme havuzu — kapalı devre NVL72 soğutma ile</p>
+          </div>
+        </div>
+
+        <div class="slide-foot">
+          <span>TEŞEKKÜRLER · IRMAK YILMAZ · CANLI DEMO &amp; SORU-CEVAP</span>
+          <span>09 / 09</span>
+        </div>
+      </section>
+
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+
+      <div class="nav-controls" aria-label="Slayt kontrolleri">
+        <button class="nav-btn" id="prevBtn" title="Önceki (←)">←</button>
+        <button class="nav-btn" id="nextBtn" title="Sonraki (→)">→</button>
+        <button class="nav-btn" id="fsBtn" title="Tam Ekran (F)">Tam Ekran</button>
+        <button class="nav-btn" id="pdfBtn" title="PDF Kaydet (P)">PDF</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const progress = document.getElementById("progress");
+    let idx = 0;
+
+    function go(n) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      progress.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      if (location.hash !== `#${idx + 1}`) {
+        history.replaceState(null, "", `#${idx + 1}`);
+      }
+      const vid = slides[idx].querySelector("video");
+      if (vid) { vid.currentTime = 0; vid.play().catch(() => {}); }
+    }
+
+    function syncFromHash() {
+      const hashNum = parseInt(location.hash.replace("#", ""), 10);
+      go(!isNaN(hashNum) && hashNum >= 1 && hashNum <= slides.length ? hashNum - 1 : 0);
+    }
+
+    window.addEventListener("hashchange", syncFromHash);
+
+    document.getElementById("prevBtn").addEventListener("click", () => go(idx - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => go(idx + 1));
+    document.getElementById("fsBtn").addEventListener("click", () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+    document.getElementById("pdfBtn").addEventListener("click", () => window.print());
+
+    window.addEventListener("keydown", (e) => {
+      if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(idx + 1); }
+      else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(idx - 1); }
+      else if (e.key.toLowerCase() === "f") {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      } else if (e.key.toLowerCase() === "p") {
+        window.print();
+      } else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(slides.length - 1);
+    });
+
+    // Allow jumping via URL hash (?slide=4 or #4) for verification & direct presentation
+    const hashNum = parseInt(location.hash.replace("#", ""), 10);
+    go(!isNaN(hashNum) && hashNum >= 1 && hashNum <= slides.length ? hashNum - 1 : 0);
+  </script>
+</body>
+</html>
