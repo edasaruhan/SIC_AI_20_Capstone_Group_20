@@ -109,8 +109,8 @@ docker compose up --build                   # Full containerized stack
 
 ## Reports, Presentation & Documentation (`docs/`)
 
-- [`docs/presentation/sunum.html`](docs/presentation/sunum.html) — 9-slide Swiss-editorial interactive jury presentation (16:9 widescreen, keyboard nav `←/→`, embedded 720p 3D Studio video, `P` for PDF)
-- [`docs/presentation/Turkiye_AI_Karbon_Sunum.pptx`](docs/presentation/Turkiye_AI_Karbon_Sunum.pptx) — Native editable PowerPoint version of the 9-slide presentation
+- [`docs/presentation/sunum.html`](docs/presentation/sunum.html) — 10-slide bespoke Swiss-editorial interactive keynote (100% Turkish native animated SVG charts, embedded 720p 3D Studio video, `G` slide grid, `N` speaker cues, `F` fullscreen, `P` PDF)
+- [`docs/presentation/Turkiye_AI_Karbon_Sunum.pptx`](docs/presentation/Turkiye_AI_Karbon_Sunum.pptx) — Native editable 10-slide PowerPoint with synced 2× Retina Turkish vector charts
 - [`docs/Idea_Proposal.docx`](docs/Idea_Proposal.docx) — Problem statement, motivation, and scope
 - [`docs/Concept_Note_and_Implementation_Plan.docx`](docs/Concept_Note_and_Implementation_Plan.docx) — System architecture, data sources, and milestones (M1–M5)
 - [`docs/Data_Preparation_Feature_Engineering_and_Model_Exploration.docx`](docs/Data_Preparation_Feature_Engineering_and_Model_Exploration.docx) — Data validation, EDA, feature engineering, ML/DL experiments, and scheduling results
